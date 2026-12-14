@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Outfit", ui-serif, Georgia, serif;
+  --font-latin: "Cinzel", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-navy: #0D1F3C;
+  --color-navy-mid: #1B3A6B;
+  --color-navy-light: #2E5FA3;
+  --color-gold: #C8953A;
+  --color-gold-light: #E8B86A;
+  --color-cream: #F7F4EE;
+  --color-warm-white: #FDFCFA;
+  --color-slate: #5A6A80;
+  --color-ink: #1A1A2E;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=Cinzel:wght@700;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  body {
+    @apply bg-warm-white text-ink font-sans antialiased;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@layer utilities {
+  .hero-bg-grid {
+    background-image: linear-gradient(rgba(46,95,163,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(46,95,163,0.08) 1px,transparent 1px);
+    background-size: 60px 60px;
+  }
+}

@@ -1,0 +1,22 @@
+<svg viewBox="0 0 512 512" width="512" height="512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Deep Navy Dark Background -->
+  <rect width="512" height="512" fill="#0A192F"/>
+
+  <!-- Geometric 'K' - Vertical Stem (Thick White) -->
+  <path d="M 125 90 L 125 422" stroke="#FFFFFF" stroke-width="64" stroke-linecap="square" />
+  
+  <!-- Geometric 'K' - Diagonal Arms (Thick White) -->
+  <path d="M 125 256 L 365 90 M 125 256 L 365 422" stroke="#FFFFFF" stroke-width="64" stroke-linecap="square" />
+  
+  <!-- Integrated 'R' - Sky Blue (#38BDF8) inside the K nook -->
+  <g>
+    <!-- R Stem -->
+    <path d="M 315 210 L 315 315" stroke="#38BDF8" stroke-width="32" stroke-linecap="round" />
+    
+    <!-- R Loop -->
+    <path d="M 315 210 H 365 C 398 210 398 260 365 260 H 315" stroke="#38BDF8" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    
+    <!-- R Leg -->
+    <path d="M 348 260 L 392 315" stroke="#38BDF8" stroke-width="32" stroke-linecap="round" />
+  </g>
+</svg>

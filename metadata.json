@@ -1,0 +1,6 @@
+{
+  "name": "Karwai Risk Management",
+  "description": "Penang-based general insurance agency providing commercial fire, liability, employee benefits, and marine cargo coverage for SMEs and manufacturers across Malaysia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
