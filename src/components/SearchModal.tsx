@@ -388,7 +388,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               onClick={() => setActiveFilter('all')}
               className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 whitespace-nowrap ${
                 activeFilter === 'all'
-                  ? 'bg-gold text-navy font-semibold shadow-sm'
+                  ? 'bg-gold text-white font-semibold shadow-sm'
                   : 'text-white/60 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -405,7 +405,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               onClick={() => setActiveFilter('products')}
               className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 whitespace-nowrap ${
                 activeFilter === 'products'
-                  ? 'bg-gold text-navy font-semibold shadow-sm'
+                  ? 'bg-gold text-white font-semibold shadow-sm'
                   : 'text-white/60 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -423,7 +423,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               onClick={() => setActiveFilter('articles')}
               className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 whitespace-nowrap ${
                 activeFilter === 'articles'
-                  ? 'bg-gold text-navy font-semibold shadow-sm'
+                  ? 'bg-gold text-white font-semibold shadow-sm'
                   : 'text-white/60 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -441,7 +441,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
               onClick={() => setActiveFilter('industries')}
               className={`px-3 py-1 rounded-full transition-all flex items-center gap-1.5 whitespace-nowrap ${
                 activeFilter === 'industries'
-                  ? 'bg-gold text-navy font-semibold shadow-sm'
+                  ? 'bg-gold text-white font-semibold shadow-sm'
                   : 'text-white/60 hover:text-white hover:bg-white/5'
               }`}
             >
@@ -576,7 +576,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                         <div
                           className={`w-7 h-7 rounded-full flex items-center justify-center transition-all ${
                             isSelected
-                              ? 'bg-gold text-navy shadow-sm'
+                              ? 'bg-gold text-white shadow-sm'
                               : 'text-white/20 group-hover:text-white/60'
                           }`}
                         >
@@ -615,7 +615,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
                       onClose();
                       navigate('/knowledge');
                     }}
-                    className="px-4 py-2 rounded-lg bg-gold hover:bg-gold-light text-navy text-xs font-bold transition-colors"
+                    className="px-4 py-2 rounded-lg bg-gold hover:bg-gold-light text-white text-xs font-bold transition-colors"
                   >
                     Open Knowledge Hub
                   </button>

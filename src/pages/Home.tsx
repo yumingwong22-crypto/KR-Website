@@ -33,7 +33,13 @@ const personalCovers: { slug?: string; title: string; desc: string }[] = [
   { slug: 'pet-insurance', title: 'Pet Insurance', desc: 'Vet bills, surgery and third-party liability for your dog or cat.' },
 ];
 
+const personalExtraOptions = ['Life Insurance / Takaful (HLA, HLMT)', 'Medical & Critical Illness'];
+
 const generalInsurers = ['GEGM', 'MSIG', 'Generali', 'Chubb', 'Etiqa'];
+const lifeInsurers = [
+  { short: 'HLA', full: 'Hong Leong Assurance' },
+  { short: 'HLMT', full: 'Hong Leong MSIG Takaful' },
+];
 
 export const homeFaqs: { q: string; a: string }[] = [
   {
@@ -88,7 +94,7 @@ function iconFor(slug?: string) {
 function SectionHeading({ id, kicker, title, intro }: { id?: string; kicker: string; title: string; intro?: string }) {
   return (
     <div className="max-w-3xl mb-10 sm:mb-12">
-      <p className="text-gold font-semibold text-sm mb-2">{kicker}</p>
+      <p className="text-navy-light font-semibold text-sm mb-2">{kicker}</p>
       <h2 id={id} className="font-serif text-3xl sm:text-4xl text-navy font-bold leading-tight">{title}</h2>
       {intro && <p className="text-slate text-base sm:text-lg leading-relaxed mt-4">{intro}</p>}
     </div>
@@ -102,7 +108,7 @@ export default function Home() {
 
   const coverageOptions = customerType === 'business'
     ? businessCovers.map((c) => c.title)
-    : personalCovers.map((c) => c.title);
+    : [...personalCovers.map((c) => c.title), ...personalExtraOptions];
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -137,53 +143,54 @@ export default function Home() {
       <FaqSchema />
 
       {/* 1. Hero */}
-      <section id="home" className="relative bg-navy text-white overflow-hidden">
-        <img
-          src="/images/hero-cargo-port.webp"
-          alt="Container port with cargo ships and cranes"
-          className="absolute inset-0 w-full h-full object-cover opacity-45"
-          fetchPriority="high"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-navy/20" />
-        <div className="relative px-[5%] py-20 sm:py-28 lg:py-32 max-w-7xl mx-auto">
-          <div className="max-w-3xl">
-            <p className="text-gold-light font-semibold text-sm sm:text-base mb-4">
+      <section id="home" className="bg-cream border-b border-navy/10">
+        <div className="max-w-7xl mx-auto px-[5%] pt-14 pb-12 sm:pt-20 sm:pb-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div className="lg:col-span-7">
+            <p className="text-navy-light font-semibold text-sm sm:text-base mb-4">
               General insurance agent · Penang · Serving all of Malaysia
             </p>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] mb-6">
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.6rem] text-navy font-bold leading-[1.08] tracking-[-0.01em] mb-6">
               Business insurance in Malaysia, arranged properly.
             </h1>
-            <p className="text-white/85 text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl">
+            <p className="text-slate text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl">
               Fire, liability, marine cargo, employee benefits and fleet insurance for SMEs, factories and
-              F&amp;B businesses — plus car, travel and home insurance for individuals. We compare cover from
-              five general insurers and stay with you when you claim.
+              F&amp;B businesses — plus car, travel, home and life insurance for individuals. We compare cover
+              across our insurers and stay with you when you claim.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <a href="#quote" className="inline-flex items-center justify-center gap-2 bg-gold hover:bg-gold-light text-navy font-semibold px-7 py-4 rounded-md transition-colors">
+              <a href="#quote" className="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-mid text-white font-semibold px-7 py-4 rounded-md transition-colors">
                 Get a free quote <ArrowRight className="w-4 h-4" />
               </a>
               <a
                 href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent('Hi Karwai Risk Consultancy, I would like to ask about insurance.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 border border-white/40 hover:border-white text-white font-semibold px-7 py-4 rounded-md transition-colors"
+                className="inline-flex items-center justify-center gap-2 border border-navy/25 hover:border-navy bg-white/60 text-navy font-semibold px-7 py-4 rounded-md transition-colors"
               >
                 <MessageSquare className="w-4 h-4" /> WhatsApp us
               </a>
             </div>
           </div>
+          <div className="lg:col-span-5">
+            <img
+              src="/images/hero-cargo-port.webp"
+              alt="Container port with cargo ships and cranes"
+              className="w-full h-60 sm:h-80 lg:h-[440px] object-cover rounded-lg"
+              fetchPriority="high"
+            />
+          </div>
         </div>
-        <div className="relative border-t border-white/10 bg-navy/80">
+        <div className="border-t border-navy/10 bg-white/50">
           <dl className="max-w-7xl mx-auto px-[5%] py-6 grid grid-cols-2 lg:grid-cols-4 gap-6 text-sm">
             {[
               ['27+ years', 'In business since 1997'],
-              ['5 general insurers', 'GEGM, MSIG, Generali, Chubb, Etiqa'],
+              ['7 insurers', 'General, life insurance and takaful'],
               ['Nationwide', 'Penang office, clients across Malaysia'],
               ['Claims support', 'We handle the paperwork with you'],
-            ].map(([t, s]) => (
+            ].map(([t, sub]) => (
               <div key={t}>
-                <dt className="font-semibold text-white text-base">{t}</dt>
-                <dd className="text-white/60 mt-0.5">{s}</dd>
+                <dt className="font-semibold text-navy text-base">{t}</dt>
+                <dd className="text-slate mt-0.5">{sub}</dd>
               </div>
             ))}
           </dl>
@@ -191,7 +198,7 @@ export default function Home() {
       </section>
 
       {/* 2. Business insurance */}
-      <section id="business" className="bg-warm-white px-[5%] py-16 sm:py-24">
+      <section id="business" className="bg-white px-[5%] py-16 sm:py-24">
         <div className="max-w-7xl mx-auto">
           <SectionHeading
             kicker="Business insurance"
@@ -200,7 +207,7 @@ export default function Home() {
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-navy/10 border border-navy/10 rounded-lg overflow-hidden">
             {businessCovers.map((c) => (
-              <Link key={c.slug} to={`/product/${c.slug}`} className="group bg-white px-5 py-4 sm:p-7 hover:bg-cream transition-colors flex flex-col">
+              <Link key={c.slug} to={`/product/${c.slug}`} className="group bg-white px-5 py-4 sm:p-7 hover:bg-warm-white transition-colors flex flex-col">
                 <div className="flex items-center gap-3 sm:mb-3 text-navy-light">
                   {iconFor(c.slug)}
                   <h3 className="font-serif text-lg font-semibold text-navy leading-snug">{c.title}</h3>
@@ -220,8 +227,8 @@ export default function Home() {
         <div className="max-w-7xl mx-auto">
           <SectionHeading
             kicker="Personal insurance"
-            title="Car, travel and home insurance for individuals"
-            intro="We look after business owners' families and individual customers too — with the same insurers and the same help at claim time."
+            title="Car, travel, home and life insurance for individuals"
+            intro="We look after business owners' families and individual customers too, with the same help at claim time."
           />
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {personalCovers.map((c) => {
@@ -242,11 +249,23 @@ export default function Home() {
               );
             })}
           </div>
+          <div className="mt-6 bg-white border border-navy/10 rounded-lg p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
+            <div>
+              <h3 className="font-serif text-lg font-semibold text-navy">Life insurance &amp; takaful</h3>
+              <p className="text-slate text-sm mt-1">
+                Authorised agent of Hong Leong Assurance (HLA) and Hong Leong MSIG Takaful (HLMT) for life,
+                medical and critical illness protection.
+              </p>
+            </div>
+            <Link to="/life-insurance" className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-light hover:text-navy whitespace-nowrap">
+              Life insurance <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
         </div>
       </section>
 
       {/* 4. Industries */}
-      <section id="industries" className="bg-warm-white px-[5%] py-16 sm:py-24">
+      <section id="industries" className="bg-white px-[5%] py-16 sm:py-24">
         <div className="max-w-7xl mx-auto">
           <SectionHeading
             kicker="Industries we insure"
@@ -336,21 +355,34 @@ export default function Home() {
 
       {/* 6. Insurers */}
       <section id="insurers" className="bg-white px-[5%] py-14 border-b border-navy/10">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row lg:items-center gap-6 lg:gap-12">
-          <div className="lg:w-1/3">
-            <h2 className="font-serif text-2xl text-navy font-bold">Authorised agent of</h2>
-            <p className="text-slate text-sm mt-1">General insurance companies we are appointed with</p>
+        <div className="max-w-7xl mx-auto">
+          <h2 className="font-serif text-2xl sm:text-3xl text-navy font-bold mb-8">Authorised agent of</h2>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="lg:col-span-8">
+              <p className="text-sm font-semibold text-slate mb-3">General insurance</p>
+              <ul className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                {generalInsurers.map((n) => (
+                  <li key={n} className="border border-navy/10 rounded-md py-5 text-center text-navy font-bold text-lg tracking-wide">{n}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="lg:col-span-4">
+              <p className="text-sm font-semibold text-slate mb-3">Life insurance &amp; takaful</p>
+              <ul className="grid grid-cols-2 gap-3">
+                {lifeInsurers.map((n) => (
+                  <li key={n.short} className="border border-navy/10 rounded-md py-3 px-2 text-center">
+                    <span className="block text-navy font-bold text-lg tracking-wide">{n.short}</span>
+                    <span className="block text-slate text-[11px] leading-tight mt-0.5">{n.full}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <ul className="flex-1 grid grid-cols-2 sm:grid-cols-5 gap-3">
-            {generalInsurers.map((n) => (
-              <li key={n} className="border border-navy/10 rounded-md py-5 text-center text-navy font-bold text-lg tracking-wide">{n}</li>
-            ))}
-          </ul>
         </div>
       </section>
 
       {/* 7. FAQ */}
-      <section id="faq" className="bg-warm-white px-[5%] py-16 sm:py-24">
+      <section id="faq" className="bg-cream px-[5%] py-16 sm:py-24">
         <div className="max-w-3xl mx-auto">
           <SectionHeading kicker="Questions" title="Frequently asked questions about general insurance" />
           <div className="divide-y divide-navy/10 border-y border-navy/10">
@@ -376,15 +408,15 @@ export default function Home() {
       </section>
 
       {/* 8. Quote + contact */}
-      <section id="contact" className="bg-cream px-[5%] py-16 sm:py-24 border-t border-navy/10">
+      <section id="contact" className="bg-white px-[5%] py-16 sm:py-24 border-t border-navy/10">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
           <div className="lg:col-span-5">
-            <p className="text-gold font-semibold text-sm mb-2">Get a quote</p>
+            <p className="text-navy-light font-semibold text-sm mb-2">Get a quote</p>
             <h2 className="font-serif text-3xl sm:text-4xl text-navy font-bold leading-tight mb-4">
               Tell us what you need covered.
             </h2>
             <p className="text-slate leading-relaxed mb-8">
-              Free quotes and advice, with no obligation. We aim to reply within one working day.
+              Free quotes and advice, with no obligation. We reply within one working day.
             </p>
             <ul className="space-y-4 text-sm">
               <li className="flex gap-3"><Phone className="w-5 h-5 text-navy-light shrink-0" /><a href="tel:+60179835873" className="text-navy font-medium hover:underline">+6017-983 5873</a></li>
@@ -400,7 +432,7 @@ export default function Home() {
             </ul>
           </div>
 
-          <div id="quote" className="lg:col-span-7 bg-white border border-navy/10 rounded-lg p-6 sm:p-9 scroll-mt-24">
+          <div id="quote" className="lg:col-span-7 bg-warm-white border border-navy/10 rounded-lg p-6 sm:p-9 scroll-mt-24">
             <h3 className="font-serif text-2xl text-navy font-bold mb-5">Request a free quote</h3>
             <div className="grid grid-cols-2 gap-2 p-1 bg-cream rounded-md mb-6" role="tablist" aria-label="Type of insurance">
               {(['business', 'personal'] as const).map((t) => (

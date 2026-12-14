@@ -6,13 +6,15 @@
   --font-latin: "Cinzel", serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  --color-navy: #0D1F3C;
-  --color-navy-mid: #1B3A6B;
-  --color-navy-light: #2E5FA3;
-  --color-gold: #C8953A;
-  --color-gold-light: #E8B86A;
-  --color-cream: #F7F4EE;
-  --color-warm-white: #FDFCFA;
+  /* Palette C: warm stone, ink and logo blue. Names kept from the old theme so every page picks them up. */
+  --color-navy: #16202E;        /* ink: headings, dark sections, footer */
+  --color-navy-mid: #2A3646;
+  --color-navy-light: #1B5A93;  /* logo blue: links and accents on light backgrounds */
+  --color-gold: #2A74B5;        /* accent blue (replaces the old gold) */
+  --color-gold-light: #7DBDE8;  /* light accent for dark backgrounds */
+  --color-gold-dark: #1B5A93;
+  --color-cream: #F4F2EE;       /* warm stone */
+  --color-warm-white: #FAF9F7;
   --color-slate: #5A6A80;
   --color-ink: #1A1A2E;
 }

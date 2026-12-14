@@ -263,7 +263,7 @@ export default function ScrollytellingHero() {
             <a 
               href="#contact" 
               onClick={(e) => handleJump(e, 'contact')}
-              className="w-full sm:w-auto bg-gold text-navy font-bold text-[11px] sm:text-xs tracking-widest uppercase px-6 sm:px-8 py-3.5 sm:py-4 rounded-full hover:bg-gold-light transition-all shadow-2xl hover:shadow-gold/30 flex items-center justify-center gap-2 group"
+              className="w-full sm:w-auto bg-gold text-white font-bold text-[11px] sm:text-xs tracking-widest uppercase px-6 sm:px-8 py-3.5 sm:py-4 rounded-full hover:bg-gold-light transition-all shadow-2xl hover:shadow-gold/30 flex items-center justify-center gap-2 group"
             >
               Consult An Advisor
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
@@ -349,25 +349,25 @@ export default function ScrollytellingHero() {
 
             <div className="grid grid-cols-2 gap-2 sm:gap-2.5 mb-4 sm:mb-5 text-xs">
               <div className="bg-emerald-950/60 border border-emerald-800/60 p-2 sm:p-2.5 rounded-lg">
-                <span className="inline-block bg-gold text-navy text-[8.5px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mb-1">CIMA</span>
+                <span className="inline-block bg-gold text-white text-[8.5px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mb-1">CIMA</span>
                 <p className="text-white font-medium text-[10px] sm:text-[11px] leading-tight">Management Accounting</p>
                 <p className="text-[9px] sm:text-[10px] text-emerald-200/60 mt-0.5">Corporate Finance</p>
               </div>
 
               <div className="bg-emerald-950/60 border border-emerald-800/60 p-2 sm:p-2.5 rounded-lg">
-                <span className="inline-block bg-gold text-navy text-[8.5px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mb-1">ChFC</span>
+                <span className="inline-block bg-gold text-white text-[8.5px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mb-1">ChFC</span>
                 <p className="text-white font-medium text-[10px] sm:text-[11px] leading-tight">Financial Advisory</p>
                 <p className="text-[9px] sm:text-[10px] text-emerald-200/60 mt-0.5">Insurance & Planning</p>
               </div>
 
               <div className="bg-emerald-950/60 border border-emerald-800/60 p-2 sm:p-2.5 rounded-lg">
-                <span className="inline-block bg-gold text-navy text-[8.5px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mb-1">RFP</span>
+                <span className="inline-block bg-gold text-white text-[8.5px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mb-1">RFP</span>
                 <p className="text-white font-medium text-[10px] sm:text-[11px] leading-tight">Financial Planning</p>
                 <p className="text-[9px] sm:text-[10px] text-emerald-200/60 mt-0.5">Wealth & Risk Mgmt</p>
               </div>
 
               <div className="bg-emerald-950/60 border border-emerald-800/60 p-2 sm:p-2.5 rounded-lg">
-                <span className="inline-block bg-gold text-navy text-[8.5px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mb-1">CEPP</span>
+                <span className="inline-block bg-gold text-white text-[8.5px] sm:text-[9px] font-bold px-1.5 py-0.5 rounded uppercase mb-1">CEPP</span>
                 <p className="text-white font-medium text-[10px] sm:text-[11px] leading-tight">Estate Planning</p>
                 <p className="text-[9px] sm:text-[10px] text-emerald-200/60 mt-0.5">Wills & Trusts</p>
               </div>
@@ -415,7 +415,7 @@ export default function ScrollytellingHero() {
               <a 
                 href="#contact" 
                 onClick={(e) => handleJump(e, 'contact')}
-                className="w-full bg-gold hover:bg-gold-light text-navy font-bold text-xs tracking-widest uppercase py-3.5 px-6 rounded-lg transition-all shadow-xl flex items-center justify-center gap-2 group"
+                className="w-full bg-gold hover:bg-gold-light text-white font-bold text-xs tracking-widest uppercase py-3.5 px-6 rounded-lg transition-all shadow-xl flex items-center justify-center gap-2 group"
               >
                 <Phone className="w-4 h-4 text-navy" />
                 Speak With An Advisor

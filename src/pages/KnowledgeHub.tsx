@@ -132,7 +132,7 @@ export default function KnowledgeHub() {
                     <div className="space-y-8">
                       {claimsProcess.steps.map((step, idx) => (
                         <div key={idx} className="flex flex-col sm:flex-row gap-4 sm:gap-6 group">
-                          <div className="w-12 h-12 rounded-full bg-white border-2 border-gold flex items-center justify-center text-navy font-serif font-bold text-xl shrink-0 group-hover:bg-gold transition-colors">
+                          <div className="w-12 h-12 rounded-full bg-white border-2 border-gold flex items-center justify-center text-white font-serif font-bold text-xl shrink-0 group-hover:bg-gold transition-colors">
                             {idx + 1}
                           </div>
                           <div>
@@ -250,7 +250,7 @@ export default function KnowledgeHub() {
                                 referrerPolicy="no-referrer"
                               />
                               <div className="absolute top-6 left-6">
-                                <span className={`text-navy text-[10px] font-bold tracking-widest px-3 py-1.5 rounded-full uppercase shadow-lg ${
+                                <span className={`text-white text-[10px] font-bold tracking-widest px-3 py-1.5 rounded-full uppercase shadow-lg ${
                                   post.category === 'Buying Guide' || post.category === 'Claims' ? 'bg-white' : 'bg-gold'
                                 }`}>
                                   {post.category || 'Insight'}
@@ -297,7 +297,7 @@ export default function KnowledgeHub() {
                   </p>
                   <div className="space-y-6">
                     <a href="https://wa.me/60179835873" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
-                      <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-navy transition-all">
+                      <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-all">
                         <MessageSquare size={20} />
                       </div>
                       <div>
@@ -306,7 +306,7 @@ export default function KnowledgeHub() {
                       </div>
                     </a>
                     <a href="tel:+60179835873" className="flex items-center gap-4 group">
-                      <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-navy transition-all">
+                      <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-all">
                         <Phone size={20} />
                       </div>
                       <div>

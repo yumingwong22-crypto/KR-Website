@@ -9,7 +9,7 @@ export function LocalBusinessSchema() {
     name: 'Karwai Risk Consultancy PLT',
     alternateName: ['Karwai Risk Consultancy', 'Karwai Risks'],
     description:
-      'Penang-based general insurance agent serving businesses and individuals across Malaysia: fire, liability, marine cargo, employee benefits, fleet, car, travel and home insurance. Appointed agent of GEGM, MSIG, Generali, Chubb and Etiqa.',
+      'Penang-based general insurance agent serving businesses and individuals across Malaysia: fire, liability, marine cargo, employee benefits, fleet, car, travel and home insurance. Appointed agent of GEGM, MSIG, Generali, Chubb and Etiqa (general insurance) and HLA and HLMT (life insurance and takaful).',
     url: 'https://karwairisks.com.my',
     telephone: '+6017-983 5873',
     email: ['karwairisks@gmail.com', 'yuming@wkwconsultancy.com'],

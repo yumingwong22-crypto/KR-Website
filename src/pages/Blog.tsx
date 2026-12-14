@@ -145,7 +145,7 @@ export default function Blog() {
                         className={`w-full text-sm flex items-center justify-between group transition-colors text-left ${isSelected ? 'text-gold font-bold' : 'text-slate hover:text-gold'}`}
                       >
                         {cat}
-                        <span className={`text-[10px] px-2 py-0.5 rounded-full transition-colors ${isSelected ? 'bg-gold text-navy font-bold' : 'bg-navy/5 text-navy/40 group-hover:bg-gold/10 group-hover:text-gold'}`}>
+                        <span className={`text-[10px] px-2 py-0.5 rounded-full transition-colors ${isSelected ? 'bg-gold text-white font-bold' : 'bg-navy/5 text-navy/40 group-hover:bg-gold/10 group-hover:text-gold'}`}>
                           {count}
                         </span>
                       </button>
@@ -167,7 +167,7 @@ export default function Blog() {
                   placeholder="Your Email" 
                   className="w-full bg-white/5 border border-white/10 px-4 py-3 rounded outline-none focus:border-gold transition-colors placeholder:text-white/20 text-sm"
                 />
-                <button className="w-full bg-gold text-navy py-3.5 rounded font-bold text-xs tracking-widest uppercase hover:bg-gold-light transition-all">
+                <button className="w-full bg-gold text-white py-3.5 rounded font-bold text-xs tracking-widest uppercase hover:bg-gold-light transition-all">
                   Subscribe
                 </button>
               </div>

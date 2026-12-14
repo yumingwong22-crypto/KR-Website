@@ -92,7 +92,7 @@ export default function IndustryDetail() {
           </section>
 
           {/* CTA */}
-          <section className="bg-gold p-12 rounded-xl text-navy text-center">
+          <section className="bg-gold p-12 rounded-xl text-white text-center">
             <h2 className="text-3xl font-serif font-bold mb-4">Ready to secure your {industry.title} business?</h2>
             <p className="text-navy/70 mb-8 max-w-xl mx-auto">
               If you are in {industry.title}, here is the risk profile, the recommended covers, and why Karwai is the right partner.
@@ -119,7 +119,7 @@ export default function IndustryDetail() {
                 <div className="text-[11px] text-slate uppercase tracking-widest">Industry Lead</div>
               </div>
             </div>
-            <Link to="/#contact" className="block w-full bg-gold text-navy text-center py-4 rounded font-bold text-xs tracking-widest uppercase hover:bg-gold-light transition-all mb-4">
+            <Link to="/#contact" className="block w-full bg-gold text-white text-center py-4 rounded font-bold text-xs tracking-widest uppercase hover:bg-gold-light transition-all mb-4">
               Speak to a Specialist
             </Link>
           </div>
@@ -140,7 +140,7 @@ export default function IndustryDetail() {
                   to={`/industry/${related.slug}`}
                   className="group bg-cream p-8 rounded-xl border border-navy/5 hover:border-gold transition-all"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-white flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-navy transition-colors">
+                  <div className="w-12 h-12 rounded-lg bg-white flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
                     {related.icon}
                   </div>
                   <h3 className="text-lg font-bold text-navy mb-2">{related.title}</h3>

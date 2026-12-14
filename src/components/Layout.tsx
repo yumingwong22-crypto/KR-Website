@@ -107,9 +107,9 @@ export default function Layout({ children }: LayoutProps) {
       <LocalBusinessSchema />
 
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-[5%] h-[72px] bg-navy/97 backdrop-blur-xl border-b border-gold/20">
-        <Link to="/" className="flex items-center no-underline group scale-90 md:scale-100 origin-left">
-          <BrandLogo variant="light" />
+      <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-[5%] h-[72px] bg-cream/95 backdrop-blur border-b border-navy/10">
+        <Link to="/" className="flex items-center no-underline" aria-label="Karwai Risk Consultancy PLT home">
+          <BrandLogo variant="dark" />
         </Link>
 
         {/* Desktop Links & Actions */}
@@ -123,7 +123,7 @@ export default function Layout({ children }: LayoutProps) {
                   className={`text-[12.5px] font-medium tracking-wide transition-colors capitalize ${
                     (item.path.startsWith('/#') && activeSection === item.path.substring(2)) || 
                     (location.pathname === item.path) 
-                    ? 'text-gold-light' : 'text-white/75 hover:text-gold-light'
+                    ? 'text-navy-light' : 'text-navy/75 hover:text-navy-light'
                   }`}
                 >
                   {item.name}
@@ -136,12 +136,12 @@ export default function Layout({ children }: LayoutProps) {
           <button
             type="button"
             onClick={() => setIsSearchOpen(true)}
-            className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-gold/40 text-white/70 hover:text-white text-[12px] font-medium transition-all group"
+            className="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white hover:bg-white border border-navy/15 hover:border-navy/30 text-navy/70 hover:text-navy text-[12px] font-medium transition-all group"
             aria-label="Search insurance products and articles"
           >
             <Search size={14} className="text-gold group-hover:scale-110 transition-transform flex-shrink-0" />
-            <span className="hidden xl:inline text-white/60 group-hover:text-white/90">Search...</span>
-            <kbd className="inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white/10 rounded border border-white/15 text-white/60 group-hover:text-white/90">
+            <span className="hidden xl:inline text-navy/60 group-hover:text-navy">Search...</span>
+            <kbd className="inline-block px-1.5 py-0.5 text-[10px] font-mono bg-cream rounded border border-navy/15 text-navy/60">
               {isMac ? '⌘K' : 'Ctrl+K'}
             </kbd>
           </button>
@@ -149,7 +149,7 @@ export default function Layout({ children }: LayoutProps) {
           <Link 
             to="/#quote" 
             onClick={(e) => handleHashNav('/#quote', e)}
-            className="bg-gold text-navy px-4 py-1.5 rounded font-semibold text-[12.5px] hover:bg-gold-light transition-colors whitespace-nowrap"
+            className="bg-navy text-white px-4 py-2 rounded font-semibold text-[12.5px] hover:bg-navy-mid transition-colors whitespace-nowrap"
           >
             Get a Quote
           </Link>
@@ -160,15 +160,15 @@ export default function Layout({ children }: LayoutProps) {
           <button 
             type="button"
             onClick={() => setIsSearchOpen(true)}
-            className="p-2 text-white/80 hover:text-gold transition-colors flex items-center justify-center rounded-lg hover:bg-white/5"
+            className="p-2 text-navy/80 transition-colors flex items-center justify-center rounded-lg hover:bg-navy/5"
             aria-label="Search insurance products and articles"
           >
-            <Search size={19} className="text-gold" />
+            <Search size={19} className="text-navy" />
           </button>
           
           <button 
             type="button"
-            className="text-white p-2 flex items-center justify-center rounded-lg hover:bg-white/5" 
+            className="text-navy p-2 flex items-center justify-center rounded-lg hover:bg-navy/5" 
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             aria-label="Toggle navigation menu"
           >
@@ -232,7 +232,7 @@ export default function Layout({ children }: LayoutProps) {
                     setIsMenuOpen(false);
                     handleHashNav('/#quote', e);
                   }}
-                  className="inline-block w-full text-center bg-gold text-navy px-5 py-3.5 rounded-lg font-bold text-sm tracking-wide"
+                  className="inline-block w-full text-center bg-gold text-white px-5 py-3.5 rounded-lg font-bold text-sm tracking-wide"
                 >
                   Get a Quote
                 </Link>
@@ -267,7 +267,7 @@ export default function Layout({ children }: LayoutProps) {
       </a>
 
       {/* Footer */}
-      <footer className="bg-[#080F1E] px-[5%] pt-12 sm:pt-16 pb-8">
+      <footer className="bg-navy px-[5%] pt-12 sm:pt-16 pb-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 pb-12 border-b border-white/5">
           <div>
             <div className="flex items-center mb-6">

@@ -1,22 +1,13 @@
-<svg viewBox="0 0 512 512" width="512" height="512" xmlns="http://www.w3.org/2000/svg">
-  <!-- Deep Navy Dark Background -->
-  <rect width="512" height="512" fill="#0A192F"/>
-
-  <!-- Geometric 'K' - Vertical Stem (Thick White) -->
-  <path d="M 125 90 L 125 422" stroke="#FFFFFF" stroke-width="64" stroke-linecap="square" />
-  
-  <!-- Geometric 'K' - Diagonal Arms (Thick White) -->
-  <path d="M 125 256 L 365 90 M 125 256 L 365 422" stroke="#FFFFFF" stroke-width="64" stroke-linecap="square" />
-  
-  <!-- Integrated 'R' - Sky Blue (#38BDF8) inside the K nook -->
-  <g>
-    <!-- R Stem -->
-    <path d="M 315 210 L 315 315" stroke="#38BDF8" stroke-width="32" stroke-linecap="round" />
-    
-    <!-- R Loop -->
-    <path d="M 315 210 H 365 C 398 210 398 260 365 260 H 315" stroke="#38BDF8" stroke-width="32" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-    
-    <!-- R Leg -->
-    <path d="M 348 260 L 392 315" stroke="#38BDF8" stroke-width="32" stroke-linecap="round" />
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="85 90 675 675" role="img" aria-label="Karwai Risk Consultancy logo">
+  <title>Karwai Risk Consultancy</title>
+  <!-- Main band (outer shape with the inner opening cut out) -->
+  <path fill="#1B5A93" fill-rule="evenodd" d="
+    M497 100 L652 250 L652 358 L575 433 L652 500 L652 605 L497 755 L190 428 Z
+    M300 428 L497 218 L590 304 L500 384 L500 500 L577 567 L497 638 Z"/>
+  <!-- Upper fold (light face) -->
+  <path fill="#1E9AD6" d="M590 304 L652 358 L575 433 L500 500 L500 384 Z"/>
+  <!-- Notch underside (shadow face) -->
+  <path fill="#123F6B" d="M500 500 L575 433 L652 500 L577 567 Z"/>
+  <!-- Lower fold (light face) -->
+  <path fill="#1E9AD6" d="M652 500 L577 567 L497 638 L497 755 L652 605 Z"/>
 </svg>

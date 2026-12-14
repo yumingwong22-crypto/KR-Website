@@ -1,97 +1,54 @@
 import React from 'react';
-import { motion } from 'motion/react';
 
 interface LogoMarkProps {
+  /** 'dark' = full-colour mark for light backgrounds; 'light' = pale mark for dark backgrounds */
   variant?: 'light' | 'dark';
   className?: string;
 }
 
-export const LogoMark = ({ variant = 'light', className = '' }: LogoMarkProps) => {
-  const isDark = variant === 'dark';
-  // K part: grey on white bg (dark variant), white on navy bg (light variant)
-  const primaryColor = isDark ? "#6B7280" : "#FFFFFF"; 
-  const accentColor = "#38BDF8"; // Light blue for the R
+// Karwai Risk Consultancy logo mark (folded blue ribbon), redrawn as a vector.
+export const LogoMark = ({ variant = 'dark', className = '' }: LogoMarkProps) => {
+  const onDark = variant === 'light';
+  const band = onDark ? '#FFFFFF' : '#1B5A93';
+  const fold = onDark ? '#9FD3F0' : '#1E9AD6';
+  const shadow = onDark ? '#D6E6F3' : '#123F6B';
 
   return (
-    <motion.svg 
-      viewBox="0 0 100 100" 
-      fill="none" 
-      xmlns="http://www.w3.org/2000/svg" 
-      className={className}
-      initial={{ scale: 0.9, opacity: 0 }}
-      animate={{ scale: 1, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-    >
-      {/* Geometric 'K' - Vertical Stem */}
-      <motion.path 
-        d="M25 15 V85" 
-        stroke={primaryColor} 
-        strokeWidth="12" 
-        strokeLinecap="square"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 0.8, ease: "easeInOut" }}
+    <svg viewBox="180 90 485 675" xmlns="http://www.w3.org/2000/svg" className={className} aria-hidden="true">
+      <path
+        fill={band}
+        fillRule="evenodd"
+        d="M497 100 L652 250 L652 358 L575 433 L652 500 L652 605 L497 755 L190 428 Z M300 428 L497 218 L590 304 L500 384 L500 500 L577 567 L497 638 Z"
       />
-      
-      {/* Geometric 'K' - Arms */}
-      <motion.path 
-        d="M25 50 L65 15 M25 50 L65 85" 
-        stroke={primaryColor} 
-        strokeWidth="12" 
-        strokeLinecap="square"
-        initial={{ pathLength: 0 }}
-        animate={{ pathLength: 1 }}
-        transition={{ duration: 1, ease: "easeInOut", delay: 0.4 }}
-      />
-      
-      {/* Embedded 'R' - Integrated into the negative space of the K arms */}
-      <motion.g
-        initial={{ opacity: 0, x: 10 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, delay: 1.2, ease: [0.34, 1.56, 0.64, 1] }}
-      >
-        <path 
-          d="M60 42 V62 M60 42 H70 C75 42 75 50 70 50 H60 M66 50 L75 62" 
-          stroke={accentColor} 
-          strokeWidth="6" 
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </motion.g>
-    </motion.svg>
+      <path fill={fold} d="M590 304 L652 358 L575 433 L500 500 L500 384 Z" />
+      <path fill={shadow} d="M500 500 L575 433 L652 500 L577 567 Z" />
+      <path fill={fold} d="M652 500 L577 567 L497 638 L497 755 L652 605 Z" />
+    </svg>
   );
 };
 
 interface BrandLogoProps {
+  /** 'dark' = for light backgrounds (ink text); 'light' = for dark backgrounds (white text) */
   variant?: 'light' | 'dark';
   className?: string;
   showText?: boolean;
 }
 
-export const BrandLogo = ({ variant = 'light', className = '', showText = true }: BrandLogoProps) => {
-  const isDark = variant === 'dark';
-
+export const BrandLogo = ({ variant = 'dark', className = '', showText = true }: BrandLogoProps) => {
+  const onDark = variant === 'light';
   return (
-    <motion.div 
-      className={`flex items-center gap-3 ${className}`}
-      initial={{ opacity: 0, x: -10 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="relative w-9 h-9 md:w-12 md:h-12">
-        <LogoMark variant={variant} className="w-full h-full" />
-      </div>
-
+    <div className={`flex items-center gap-3 ${className}`}>
+      <LogoMark variant={variant} className="h-9 md:h-11 w-auto" />
       {showText && (
-        <div className="flex flex-col leading-[0.9]">
-          <span className={`font-serif text-[18px] md:text-[22px] font-bold tracking-[0.05em] uppercase ${isDark ? 'text-navy' : 'text-white'}`}>
-            KARWAI
+        <div className="flex flex-col leading-none">
+          <span className={`font-serif text-[19px] md:text-[22px] font-bold tracking-[0.06em] uppercase ${onDark ? 'text-white' : 'text-navy'}`}>
+            Karwai
           </span>
-          <span className={`font-serif text-[10px] md:text-[12px] font-medium tracking-[0.12em] uppercase mt-1 ${isDark ? 'text-navy-mid' : 'text-white/90'}`}>
-            RISK CONSULTANCY
+          <span className={`font-sans text-[9.5px] md:text-[10.5px] font-medium tracking-[0.16em] uppercase mt-1 ${onDark ? 'text-white/70' : 'text-slate'}`}>
+            Risk Consultancy
           </span>
         </div>
       )}
-    </motion.div>
+    </div>
   );
 };

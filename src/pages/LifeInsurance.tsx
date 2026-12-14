@@ -231,7 +231,7 @@ export default function LifeInsurance() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link 
               to="/#contact" 
-              className="bg-gold text-navy px-10 py-5 rounded font-bold text-sm tracking-[0.2em] uppercase hover:bg-gold-light hover:-translate-y-1 transition-all"
+              className="bg-gold text-white px-10 py-5 rounded font-bold text-sm tracking-[0.2em] uppercase hover:bg-gold-light hover:-translate-y-1 transition-all"
             >
               Request a Free Consultation
             </Link>

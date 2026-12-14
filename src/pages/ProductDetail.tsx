@@ -162,7 +162,7 @@ export default function ProductDetail() {
             <p className="text-slate text-sm mb-8 leading-relaxed">
               Every business is unique. Speak to our experts to get a program built around your actual risk profile.
             </p>
-            <Link to="/#contact" className="block w-full bg-gold text-navy text-center py-4 rounded font-bold text-xs tracking-widest uppercase hover:bg-gold-light transition-all mb-4">
+            <Link to="/#contact" className="block w-full bg-gold text-white text-center py-4 rounded font-bold text-xs tracking-widest uppercase hover:bg-gold-light transition-all mb-4">
               Request a Quote
             </Link>
             <a href="https://wa.me/60179835873" target="_blank" rel="noopener noreferrer" className="block w-full border border-navy/10 text-navy text-center py-4 rounded font-bold text-xs tracking-widest uppercase hover:bg-navy hover:text-white transition-all">
@@ -233,7 +233,7 @@ export default function ProductDetail() {
                   to={`/product/${related.slug}`}
                   className="group bg-cream p-8 rounded-xl border border-navy/5 hover:border-gold transition-all"
                 >
-                  <div className="w-12 h-12 rounded-lg bg-white flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-navy transition-colors">
+                  <div className="w-12 h-12 rounded-lg bg-white flex items-center justify-center text-gold mb-6 group-hover:bg-gold group-hover:text-white transition-colors">
                     {related.icon}
                   </div>
                   <h3 className="text-lg font-bold text-navy mb-2">{related.title}</h3>

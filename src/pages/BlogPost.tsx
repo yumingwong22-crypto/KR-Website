@@ -146,7 +146,7 @@ export default function BlogPost() {
         {/* Sidebar */}
         <aside className="space-y-12">
           {/* CTA */}
-          <div className="bg-gold p-10 rounded-2xl text-navy text-center sticky top-28">
+          <div className="bg-gold p-10 rounded-2xl text-white text-center sticky top-28">
             <h3 className="text-xl font-serif font-bold mb-4">Need Expert Advice?</h3>
             <p className="text-navy/70 text-sm mb-8 leading-relaxed">
               Our consultants are ready to help you navigate your specific risk profile.

@@ -37,7 +37,7 @@ export default function ClaimsPage() {
             <div className="space-y-8">
               {claimsProcess.steps.map((step, idx) => (
                 <div key={idx} className="flex gap-6 group">
-                  <div className="w-12 h-12 rounded-full bg-white border-2 border-gold flex items-center justify-center text-navy font-serif font-bold text-xl shrink-0 group-hover:bg-gold transition-colors">
+                  <div className="w-12 h-12 rounded-full bg-white border-2 border-gold flex items-center justify-center text-white font-serif font-bold text-xl shrink-0 group-hover:bg-gold transition-colors">
                     {idx + 1}
                   </div>
                   <div>
@@ -73,7 +73,7 @@ export default function ClaimsPage() {
           </section>
 
           {/* Response Time Commitment */}
-          <section className="bg-gold p-12 rounded-2xl text-navy relative overflow-hidden">
+          <section className="bg-gold p-12 rounded-2xl text-white relative overflow-hidden">
             <div className="absolute top-0 right-0 p-6 opacity-10">
               <Clock size={120} />
             </div>
@@ -95,7 +95,7 @@ export default function ClaimsPage() {
             </p>
             <div className="space-y-6">
               <a href="https://wa.me/60179835873" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 group">
-                <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-navy transition-all">
+                <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-all">
                   <MessageSquare size={20} />
                 </div>
                 <div>
@@ -104,7 +104,7 @@ export default function ClaimsPage() {
                 </div>
               </a>
               <a href="tel:+60179835873" className="flex items-center gap-4 group">
-                <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-navy transition-all">
+                <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center text-gold group-hover:bg-gold group-hover:text-white transition-all">
                   <Phone size={20} />
                 </div>
                 <div>
