@@ -55,8 +55,8 @@ export const homeFaqs: { q: string; a: string }[] = [
     a: 'It is strongly recommended, and many shopping mall and landlord tenancies require it. It covers claims from customers who are injured or whose property is damaged at your premises — for example a slip on a wet floor. Most F&B owners also insure their kitchen equipment, renovation and stock under a fire or all-risks policy.',
   },
   {
-    q: 'Is it cheaper to buy insurance directly from the insurance company?',
-    a: 'The premium is set by the insurer, so buying through an agent usually does not cost more. The difference is the service: we compare options across five general insurers, explain what is and is not covered, remind you about renewals, and help you through the claim when something goes wrong.',
+    q: 'Should I buy insurance directly from the insurer or through an agent?',
+    a: 'Buying direct means you only see one insurer\u2019s policy and handle everything yourself. Through us, you get options from five general insurers compared side by side, a clear explanation of what is and is not covered, renewal reminders, and help through the claim when something goes wrong.',
   },
   {
     q: 'What is the difference between an insurance agent and an insurance broker?',
@@ -324,8 +324,7 @@ export default function Home() {
             </h2>
             <p className="text-white/75 text-base sm:text-lg leading-relaxed mb-8">
               Buying straight from one insurance company means you only see that company's policy. As an appointed
-              agent of five general insurers, we can put options side by side — and the premium is usually no higher
-              than buying direct.
+              agent of five general insurers, we can put options side by side and explain the differences.
             </p>
             <ul className="space-y-5">
               {[
