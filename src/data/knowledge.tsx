@@ -19,7 +19,7 @@ export const blogPosts: BlogPost[] = [
     content: `
 # Do I need Professional Indemnity as an architect in Malaysia?
 
-As an architect in Malaysia, you are not just designing buildings; you are managing significant risks. Karwai Risk Management understands that under the Board of Architects Malaysia (LAM), architects are held to high professional standards.
+As an architect in Malaysia, you are not just designing buildings; you are managing significant risks. Karwai Risk Consultancy PLT understands that under the Board of Architects Malaysia (LAM), architects are held to high professional standards.
 
 ## Why PI is Essential
 Professional Indemnity (PI) insurance is designed to protect you if a client claims that your professional advice or design was negligent and caused them financial loss.
@@ -36,7 +36,7 @@ While LAM strongly encourages PI, many developers and government contracts (JKR)
 Having PI is not just about compliance; it's about protecting your professional reputation and your firm's financial future.
     `,
     date: "2025-10-15",
-    author: "Karwai Risk Management",
+    author: "Karwai Risk Consultancy PLT",
     category: "Buying Guide",
     image: "https://picsum.photos/seed/architect/800/400"
   },
@@ -68,7 +68,7 @@ Prepare the following documents:
 Take all reasonable steps to minimize further loss, such as separating damaged goods from sound ones.
 
 ## Conclusion
-At Karwai Risk Management, we act as your advocate during this entire process, ensuring the insurer honors the policy terms.
+At Karwai Risk Consultancy PLT, we act as your advocate during this entire process, ensuring the insurer honors the policy terms.
     `,
     date: "2025-11-02",
     author: "Claims Team",
@@ -127,7 +127,7 @@ D&O insurance provides financial protection for the personal assets of directors
 D&O is no longer just for public-listed companies; private SMEs in Malaysia are increasingly seeing the value in this protection.
     `,
     date: "2026-01-05",
-    author: "Karwai Risk Management",
+    author: "Karwai Risk Consultancy PLT",
     category: "Explanation",
     image: "https://picsum.photos/seed/office/800/400"
   }

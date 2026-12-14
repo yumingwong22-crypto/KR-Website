@@ -111,7 +111,7 @@ export default function BlogPost() {
               <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center p-2">
                 <LogoMark variant="light" className="w-full h-full" />
               </div>
-              <div className="text-sm text-white/70">By {post.author?.name || 'Karwai Risk Management'}</div>
+              <div className="text-sm text-white/70">By {post.author?.name || 'Karwai Risk Consultancy PLT'}</div>
             </div>
           </div>
         </div>

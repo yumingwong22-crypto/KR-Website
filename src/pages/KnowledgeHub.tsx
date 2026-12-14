@@ -260,7 +260,7 @@ export default function KnowledgeHub() {
                             <div className="p-6 md:p-10">
                               <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-6 gap-y-3 text-[11px] font-mono text-navy/40 uppercase tracking-widest mb-6">
                                 <span className="flex items-center gap-2"><Calendar size={14} className="text-gold" /> {new Date(post.publishedAt).toLocaleDateString('en-MY', { day: 'numeric', month: 'long', year: 'numeric' })}</span>
-                                <span className="flex items-center gap-2"><User size={14} className="text-gold" /> {post.author?.name || 'Karwai Risk Management'}</span>
+                                <span className="flex items-center gap-2"><User size={14} className="text-gold" /> {post.author?.name || 'Karwai Risk Consultancy PLT'}</span>
                               </div>
                               <h2 className="text-2xl md:text-3xl font-serif font-bold text-navy mb-4 group-hover:text-gold transition-colors leading-tight">
                                 {post.title}

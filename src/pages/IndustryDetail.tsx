@@ -115,7 +115,7 @@ export default function IndustryDetail() {
                 <LogoMark variant="dark" className="w-full h-full" />
               </div>
               <div>
-                <div className="text-sm font-bold text-navy">Karwai Risk Management</div>
+                <div className="text-sm font-bold text-navy">Karwai Risk Consultancy PLT</div>
                 <div className="text-[11px] text-slate uppercase tracking-widest">Industry Lead</div>
               </div>
             </div>

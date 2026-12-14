@@ -124,7 +124,7 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
             category: post.category || 'Article',
             url: `/blog/${slug}`,
             badgeLabel: 'Article & Insight',
-            author: post.author?.name || 'Karwai Risk Management',
+            author: post.author?.name || 'Karwai Risk Consultancy PLT',
             date: post.publishedAt,
             tags: [post.category || 'Insights', 'Malaysia Insurance'],
           });

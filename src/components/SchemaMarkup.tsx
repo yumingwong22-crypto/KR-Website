@@ -6,10 +6,10 @@ export function LocalBusinessSchema() {
     '@context': 'https://schema.org',
     '@type': 'InsuranceAgency',
     '@id': 'https://karwairisks.com.my/#insuranceagency',
-    name: 'Karwai Risk Management',
-    alternateName: 'Karwai Risks',
+    name: 'Karwai Risk Consultancy PLT',
+    alternateName: ['Karwai Risk Consultancy', 'Karwai Risks'],
     description:
-      'Penang-based general insurance agency providing fire, liability, marine cargo, and employee benefits coverage for SMEs and manufacturers across Malaysia.',
+      'Penang-based general insurance agent serving businesses and individuals across Malaysia: fire, liability, marine cargo, employee benefits, fleet, car, travel and home insurance. Appointed agent of GEGM, MSIG, Generali, Chubb and Etiqa.',
     url: 'https://karwairisks.com.my',
     telephone: '+6017-983 5873',
     email: ['karwairisks@gmail.com', 'yuming@wkwconsultancy.com'],
@@ -28,12 +28,12 @@ export function LocalBusinessSchema() {
     },
     areaServed: [
       {
-        '@type': 'AdministrativeArea',
-        name: 'Penang',
-      },
-      {
         '@type': 'Country',
         name: 'Malaysia',
+      },
+      {
+        '@type': 'AdministrativeArea',
+        name: 'Penang',
       },
     ],
     priceRange: '$$',
@@ -41,8 +41,8 @@ export function LocalBusinessSchema() {
       {
         '@type': 'OpeningHoursSpecification',
         dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-        opens: '09:00',
-        closes: '18:00',
+        opens: '08:30',
+        closes: '17:30',
       },
     ],
     hasOfferCatalog: {
@@ -142,11 +142,11 @@ export function ArticleSchema({ post }: { post: SanityPost }) {
     dateModified: post.publishedAt,
     author: {
       '@type': 'Person',
-      name: post.author?.name || 'Karwai Risk Management',
+      name: post.author?.name || 'Karwai Risk Consultancy PLT',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Karwai Risk Management',
+      name: 'Karwai Risk Consultancy PLT',
       logo: {
         '@type': 'ImageObject',
         url: 'https://karwairisks.com.my/android-chrome-512x512.png',

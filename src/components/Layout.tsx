@@ -76,7 +76,7 @@ export default function Layout({ children }: LayoutProps) {
     }
 
     const handleScroll = () => {
-      const sections = ['home', 'about', 'products', 'industries', 'why', 'contact'];
+      const sections = ['home', 'business', 'personal', 'industries', 'why', 'faq', 'contact'];
       const current = sections.find(section => {
         const element = document.getElementById(section);
         if (element) {
@@ -93,11 +93,12 @@ export default function Layout({ children }: LayoutProps) {
   }, [location.pathname]);
 
   const navItems = [
-    { name: 'About', path: '/#about' },
-    { name: 'Products', path: '/#products' },
-    { name: 'Life & Business', path: '/life-insurance' },
-    { name: 'Why Us', path: '/#why' },
-    { name: 'Knowledge Hub', path: '/knowledge' },
+    { name: 'Business Insurance', path: '/#business' },
+    { name: 'Personal Insurance', path: '/#personal' },
+    { name: 'Industries', path: '/#industries' },
+    { name: 'Life Insurance', path: '/life-insurance' },
+    { name: 'Guides', path: '/knowledge' },
+    { name: 'FAQ', path: '/#faq' },
   ];
 
   return (
@@ -112,8 +113,8 @@ export default function Layout({ children }: LayoutProps) {
         </Link>
 
         {/* Desktop Links & Actions */}
-        <div className="hidden md:flex items-center gap-5 lg:gap-7">
-          <ul className="flex items-center gap-5 lg:gap-6 list-none m-0 p-0">
+        <div className="hidden md:flex items-center gap-4 lg:gap-6">
+          <ul className="flex items-center gap-4 lg:gap-5 list-none m-0 p-0">
             {navItems.map((item) => (
               <li key={item.name}>
                 <Link 
@@ -146,8 +147,8 @@ export default function Layout({ children }: LayoutProps) {
           </button>
 
           <Link 
-            to="/#contact" 
-            onClick={(e) => handleHashNav('/#contact', e)}
+            to="/#quote" 
+            onClick={(e) => handleHashNav('/#quote', e)}
             className="bg-gold text-navy px-4 py-1.5 rounded font-semibold text-[12.5px] hover:bg-gold-light transition-colors whitespace-nowrap"
           >
             Get a Quote
@@ -226,10 +227,10 @@ export default function Layout({ children }: LayoutProps) {
               ))}
               <li className="pt-2">
                 <Link 
-                  to="/#contact" 
+                  to="/#quote" 
                   onClick={(e) => {
                     setIsMenuOpen(false);
-                    handleHashNav('/#contact', e);
+                    handleHashNav('/#quote', e);
                   }}
                   className="inline-block w-full text-center bg-gold text-navy px-5 py-3.5 rounded-lg font-bold text-sm tracking-wide"
                 >
@@ -273,31 +274,42 @@ export default function Layout({ children }: LayoutProps) {
               <BrandLogo variant="light" />
             </div>
             <p className="text-[13.5px] text-white/40 leading-relaxed max-w-[280px]">
-              Serving businesses and individuals across Penang and Malaysia for over 27 years.
+              General insurance for businesses and individuals across Malaysia. Based in Penang, in business since 1997.
             </p>
-            <p className="text-[11px] text-white/20 mt-4 leading-relaxed font-mono">
-              Appointed Agent: GEGM · MSIG · Generali · CHUBB · Etiqa · HLA · HLMT<br />
+            <p className="text-xs text-white/35 mt-4 leading-relaxed">
+              Appointed agent: GEGM · MSIG · Generali · Chubb · Etiqa · HLA · HLMT<br />
               Penang Island, Pulau Pinang, Malaysia
             </p>
           </div>
 
           <div>
-            <h5 className="text-[11px] text-white/35 tracking-[0.14em] uppercase font-mono mb-5">Insurance</h5>
+            <h5 className="text-sm text-white/60 font-semibold mb-5">Business insurance</h5>
             <ul className="space-y-2.5">
-              <li><Link to="/life-insurance" className="text-gold-light hover:text-white text-[13.5px] transition-colors font-bold uppercase tracking-widest">Life & Business Insurance</Link></li>
-              {['Professional Indemnity', 'Financial Lines', 'Casualty Lines', 'Commercial Fire', 'Motor Insurance', 'Marine Classes', 'Accident & Health', 'Construction & Engineering', 'Employees Benefits', 'Trade Credit', 'Cyber Security', 'Parametric Weather'].map(link => (
-                <li key={link}><Link to="/#products" className="text-white/45 hover:text-gold-light text-[13.5px] transition-colors">{link}</Link></li>
+              {[
+                ['Fire Insurance', 'fire-insurance'],
+                ['Public Liability', 'public-liability'],
+                ['Product Liability', 'product-liability'],
+                ['Group Hospitalisation & Employee Benefits', 'employee-benefits'],
+                ['Marine Cargo Insurance', 'marine-insurance'],
+                ['Commercial Vehicle & Fleet', 'motor-vehicle-insurance'],
+                ['Contractors All Risk', 'contractors-all-risk'],
+                ['Professional Indemnity', 'professional-indemnity'],
+                ['Directors & Officers Liability', 'directors-officers-liability'],
+              ].map(([name, slug]) => (
+                <li key={slug}><Link to={`/product/${slug}`} className="text-white/45 hover:text-gold-light text-[13.5px] transition-colors">{name}</Link></li>
               ))}
+              <li><Link to="/life-insurance" className="text-white/45 hover:text-gold-light text-[13.5px] transition-colors">Life Insurance</Link></li>
             </ul>
           </div>
 
           <div>
-            <h5 className="text-[11px] text-white/35 tracking-[0.14em] uppercase font-mono mb-5">Resources</h5>
+            <h5 className="text-sm text-white/60 font-semibold mb-5">Resources</h5>
             <ul className="space-y-2.5">
               {[
-                { name: 'Expert Insights', path: '/insights' },
-                { name: 'Guides & Claims', path: '/guides' },
-                { name: 'Risk Management', path: '/knowledge' }
+                { name: 'Insurance Guides', path: '/knowledge' },
+                { name: 'How to Make a Claim', path: '/claims' },
+                { name: 'Articles', path: '/blog' },
+                { name: 'FAQ', path: '/#faq' }
               ].map(link => (
                 <li key={link.name}>
                   <Link to={link.path} className="text-white/45 hover:text-gold-light text-[13.5px] transition-colors">
@@ -309,25 +321,25 @@ export default function Layout({ children }: LayoutProps) {
           </div>
 
           <div>
-            <h5 className="text-[11px] text-white/35 tracking-[0.14em] uppercase font-mono mb-5">Contact</h5>
+            <h5 className="text-sm text-white/60 font-semibold mb-5">Contact</h5>
             <ul className="space-y-2.5">
               <li><a href="tel:+60179835873" className="text-white/45 hover:text-gold-light text-[13.5px] transition-colors">+6017-983 5873</a></li>
               <li><a href="mailto:karwairisks@gmail.com" className="text-white/45 hover:text-gold-light text-[13.5px] transition-colors">karwairisks@gmail.com</a></li>
               <li><a href="mailto:yuming@wkwconsultancy.com" className="text-white/45 hover:text-gold-light text-[13.5px] transition-colors">yuming@wkwconsultancy.com</a></li>
               <li><a href="https://wa.me/60179835873" target="_blank" rel="noopener noreferrer" className="text-white/45 hover:text-gold-light text-[13.5px] transition-colors">WhatsApp Us</a></li>
-              <li className="pt-4"><a href="/#contact" className="text-gold-light hover:text-white text-[13.5px] transition-colors flex items-center gap-1.5">Get a Free Quote <ChevronRight className="w-4 h-4" /></a></li>
+              <li className="pt-4"><a href="/#quote" className="text-gold-light hover:text-white text-[13.5px] transition-colors flex items-center gap-1.5">Get a Free Quote <ChevronRight className="w-4 h-4" /></a></li>
             </ul>
           </div>
         </div>
 
         <div className="mt-12 pt-8 border-t border-white/5">
-          <p className="text-[10px] text-white/20 leading-relaxed max-w-4xl italic">
-            Regulatory Disclosure: Karwai Risk Management is a licensed insurance agent appointed with GEGM, MSIG, Generali, CHUBB, Etiqa, HLA, and HLMT. We act as independent insurance advisors to provide the most suitable market solutions.
+          <p className="text-xs text-white/35 leading-relaxed max-w-4xl">
+            Karwai Risk Consultancy PLT is an appointed insurance agent of GEGM, MSIG, Generali, Chubb and Etiqa (general insurance) and HLA and HLMT (life insurance and takaful). Cover is subject to the terms, conditions and exclusions of each insurer's policy.
           </p>
         </div>
 
         <div className="flex flex-col md:flex-row justify-between items-center pt-7 gap-4">
-          <p className="text-xs text-white/20">© 2026 Karwai Risk Management. All rights reserved. · <Link to="/privacy-policy" className="hover:text-white/40 transition-colors">Privacy Policy</Link></p>
+          <p className="text-xs text-white/35">© 2026 Karwai Risk Consultancy PLT. All rights reserved. · <Link to="/privacy-policy" className="hover:text-white/40 transition-colors">Privacy Policy</Link></p>
           <div className="flex gap-4">
             <span className="text-[10px] text-white/20 px-3 py-1 rounded-full border border-white/10 tracking-widest">Est. 1997</span>
           </div>

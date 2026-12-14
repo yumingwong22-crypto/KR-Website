@@ -50,42 +50,42 @@ async function runPrerender() {
   const routes: RouteConfig[] = [
     {
       path: '/',
-      title: 'Karwai Risk Management | General Insurance Advisor in Penang, Malaysia',
-      description: 'Independent risk advisors and corporate general insurance specialists in Penang, Malaysia. Tailored commercial fire, liability, marine, and employee benefits.',
+      title: 'Business & General Insurance Agent in Malaysia | Karwai Risk Consultancy PLT',
+      description: 'Fire, liability, marine cargo, employee benefits and fleet insurance for Malaysian SMEs, factories and F&B businesses, plus car, travel and home insurance. Compare 5 insurers. Penang-based since 1997.',
     },
     {
       path: '/privacy-policy',
-      title: 'Privacy Policy | Karwai Risk Management',
+      title: 'Privacy Policy | Karwai Risk Consultancy PLT',
       description: 'Our privacy policy and data governance practices in accordance with the Malaysian Personal Data Protection Act (PDPA).',
     },
     {
       path: '/life-insurance',
-      title: 'Corporate Life & Keyman Protection | Karwai Risk Management',
+      title: 'Corporate Life & Keyman Protection | Karwai Risk Consultancy PLT',
       description: 'Universal life, keyman insurance, and partnership protection solutions for Malaysian business owners and enterprises.',
     },
     {
       path: '/knowledge',
-      title: 'Knowledge Hub & Claims Advisory | Karwai Risk Management',
+      title: 'Knowledge Hub & Claims Advisory | Karwai Risk Consultancy PLT',
       description: 'Explore real-world claim scenarios, documentation checklists, and industry risk advisories.',
     },
     {
       path: '/insights',
-      title: 'Expert Insurance Insights | Karwai Risk Management',
+      title: 'Expert Insurance Insights | Karwai Risk Consultancy PLT',
       description: 'In-depth market insights and risk management strategies for Malaysian businesses.',
     },
     {
       path: '/guides',
-      title: 'Insurance Guides & Claims Process | Karwai Risk Management',
+      title: 'Insurance Guides & Claims Process | Karwai Risk Consultancy PLT',
       description: 'Step-by-step guides on claims notification and document preparation for commercial policies.',
     },
     {
       path: '/claims',
-      title: 'Claims Process & Advocacy | Karwai Risk Management',
+      title: 'Claims Process & Advocacy | Karwai Risk Consultancy PLT',
       description: 'We act as your dedicated claim advocate to ensure fair, prompt, and maximum settlements.',
     },
     {
       path: '/blog',
-      title: 'Insurance Articles & Market Updates | Karwai Risk Management',
+      title: 'Insurance Articles & Market Updates | Karwai Risk Consultancy PLT',
       description: 'Browse our latest articles on fire safety, commercial liability, Marine cargo, and employee health benefits in Malaysia.',
     },
   ];
@@ -94,7 +94,7 @@ async function runPrerender() {
   for (const prod of products) {
     routes.push({
       path: `/product/${prod.slug}`,
-      title: `${prod.title} Insurance Malaysia | Karwai Risk Management`,
+      title: `${/insurance/i.test(prod.title) ? prod.title : `${prod.title} Insurance`} Malaysia | Karwai Risk Consultancy PLT`,
       description: prod.desc || prod.explanation?.slice(0, 155) || 'Comprehensive commercial insurance policy tailored for Malaysian enterprises.',
     });
   }
@@ -103,7 +103,7 @@ async function runPrerender() {
   for (const ind of industries) {
     routes.push({
       path: `/industry/${ind.slug}`,
-      title: `${ind.title} Insurance Solutions | Karwai Risk Management`,
+      title: `${ind.title} Insurance Malaysia | Karwai Risk Consultancy PLT`,
       description: ind.desc || ind.riskProfile?.slice(0, 155) || 'Specialized coverage structured for Malaysian industrial and commercial sectors.',
     });
   }
@@ -113,7 +113,7 @@ async function runPrerender() {
     if (post.slug?.current) {
       routes.push({
         path: `/blog/${post.slug.current}`,
-        title: `${post.title} | Karwai Risk Management`,
+        title: `${post.title} | Karwai Risk Consultancy PLT`,
         description: post.excerpt || post.title,
         image: post.mainImage?.url,
       });

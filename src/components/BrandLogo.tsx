@@ -87,8 +87,8 @@ export const BrandLogo = ({ variant = 'light', className = '', showText = true }
           <span className={`font-serif text-[18px] md:text-[22px] font-bold tracking-[0.05em] uppercase ${isDark ? 'text-navy' : 'text-white'}`}>
             KARWAI
           </span>
-          <span className={`font-serif text-[14px] md:text-[18px] font-medium tracking-[0.05em] uppercase ${isDark ? 'text-navy-mid' : 'text-white/90'}`}>
-            RISKS
+          <span className={`font-serif text-[10px] md:text-[12px] font-medium tracking-[0.12em] uppercase mt-1 ${isDark ? 'text-navy-mid' : 'text-white/90'}`}>
+            RISK CONSULTANCY
           </span>
         </div>
       )}

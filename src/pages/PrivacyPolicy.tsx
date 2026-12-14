@@ -32,7 +32,7 @@ const PrivacyPolicy = () => {
             <div className="bg-white/5 border border-white/10 rounded-2xl p-8 md:p-12 mb-12">
               <div className="text-center mb-12">
                 <h1 className="font-serif text-4xl md:text-5xl text-white font-bold mb-4">PRIVACY POLICY</h1>
-                <p className="text-gold font-mono text-sm tracking-widest uppercase">Karwai Risk Management</p>
+                <p className="text-gold font-mono text-sm tracking-widest uppercase">Karwai Risk Consultancy PLT</p>
                 <p className="text-white/40 mt-4 italic">In accordance with the Personal Data Protection Act 2010 (Malaysia)</p>
                 <div className="flex justify-center gap-6 mt-6 text-[11px] text-white/30 font-mono tracking-wider">
                   <span>EFFECTIVE DATE: APRIL 2026</span>
@@ -43,7 +43,7 @@ const PrivacyPolicy = () => {
               <div className="mb-12 p-6 bg-gold/5 border-l-4 border-gold rounded-r-lg">
                 <h2 className="text-gold text-xs font-bold tracking-widest uppercase mb-3">Important Notice</h2>
                 <p className="text-white/70 text-sm leading-relaxed">
-                  This Privacy Policy governs the collection, use, storage, and disclosure of personal data by Karwai Risk Management. By engaging our services, visiting our website, or submitting your personal information, you acknowledge that you have read, understood, and agreed to the terms of this Policy. If you do not agree, please refrain from submitting your personal data through our platforms.
+                  This Privacy Policy governs the collection, use, storage, and disclosure of personal data by Karwai Risk Consultancy PLT. By engaging our services, visiting our website, or submitting your personal information, you acknowledge that you have read, understood, and agreed to the terms of this Policy. If you do not agree, please refrain from submitting your personal data through our platforms.
                 </p>
               </div>
 
@@ -64,7 +64,7 @@ const PrivacyPolicy = () => {
                       <tbody>
                         <tr>
                           <td className="p-4 border border-white/10 font-bold">Business Name</td>
-                          <td className="p-4 border border-white/10">Karwai Risk Management</td>
+                          <td className="p-4 border border-white/10">Karwai Risk Consultancy PLT</td>
                         </tr>
                         <tr>
                           <td className="p-4 border border-white/10 font-bold">Business Type</td>
@@ -103,7 +103,7 @@ const PrivacyPolicy = () => {
                     <span className="text-gold/40 font-mono text-sm">02</span>
                     Scope of This Policy
                   </h3>
-                  <p className="mb-4 text-white/60">This Privacy Policy applies to all personal data collected by Karwai Risk Management through the following channels:</p>
+                  <p className="mb-4 text-white/60">This Privacy Policy applies to all personal data collected by Karwai Risk Consultancy PLT through the following channels:</p>
                   <ul className="space-y-3 list-none pl-4">
                     <li className="flex items-start gap-3">
                       <span className="text-gold mt-1.5">•</span>
@@ -343,7 +343,7 @@ const PrivacyPolicy = () => {
                     <h3 className="text-white text-lg font-bold mb-6">Contact Us</h3>
                     <p className="text-white/60 mb-6">If you have any questions, concerns, or feedback regarding this Privacy Policy or our data handling practices, please contact us at:</p>
                     <div className="space-y-2 font-mono text-sm">
-                      <p className="text-white font-bold">Karwai Risk Management</p>
+                      <p className="text-white font-bold">Karwai Risk Consultancy PLT</p>
                       <p className="text-white/40">Penang Island, Pulau Pinang, Malaysia</p>
                       <p><a href="mailto:karwairisks@gmail.com" className="text-gold hover:underline">karwairisks@gmail.com</a></p>
                       <p><a href="mailto:yuming@wkwconsultancy.com" className="text-gold hover:underline">yuming@wkwconsultancy.com</a></p>

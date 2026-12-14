@@ -37,7 +37,7 @@ export default function LifeInsurance() {
                 for Malaysian Business Owners & Professionals
               </h2>
               <p className="text-lg md:text-xl text-slate leading-relaxed max-w-2xl font-light">
-                Beyond protecting physical assets, Karwai Risk Management helps business owners and senior professionals 
+                Beyond protecting physical assets, Karwai Risk Consultancy PLT helps business owners and senior professionals 
                 use life insurance as a powerful tool for wealth creation, business continuity, and legacy planning — 
                 areas often overlooked until it's too late.
               </p>
