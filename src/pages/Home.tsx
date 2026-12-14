@@ -225,11 +225,24 @@ export default function Home() {
       {/* 3. Personal insurance */}
       <section id="personal" className="bg-cream px-[5%] py-16 sm:py-24 border-y border-navy/10">
         <div className="max-w-7xl mx-auto">
-          <SectionHeading
-            kicker="Personal insurance"
-            title="Car, travel, home and life insurance for individuals"
-            intro="We look after business owners' families and individual customers too, with the same help at claim time."
-          />
+          <div className="relative rounded-lg overflow-hidden mb-8 sm:mb-10">
+            <img
+              src="/images/personal-penang-bridge.webp"
+              alt="Cars crossing the Penang Second Bridge"
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover object-[center_70%]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-navy/85 via-navy/60 to-navy/5" />
+            <div className="relative px-6 py-12 sm:px-10 sm:py-16 lg:py-20 max-w-2xl">
+              <p className="text-gold-light font-semibold text-sm mb-2">Personal insurance</p>
+              <h2 className="font-serif text-3xl sm:text-4xl text-white font-bold leading-tight">
+                Car, travel, home and life insurance for individuals
+              </h2>
+              <p className="text-white/85 text-base sm:text-lg leading-relaxed mt-4">
+                We look after business owners' families and individual customers too, with the same help at claim time.
+              </p>
+            </div>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
             {personalCovers.map((c) => {
               const inner = (
