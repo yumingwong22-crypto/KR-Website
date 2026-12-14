@@ -137,48 +137,6 @@ export default function LifeInsurance() {
         </div>
       </section>
 
-      {/* SECTION 2 — Exit Clause Planning */}
-      <section className="px-[5%] py-24 bg-white border-y border-navy/5">
-        <div className="max-w-7xl mx-auto text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-serif font-bold text-navy mb-6">Planning for Every Exit Scenario</h2>
-          <p className="text-slate text-lg leading-relaxed max-w-3xl mx-auto">
-            Every business owner faces an eventual exit. Most don't plan for it until a crisis forces the decision. 
-            We help you prepare for all four exit triggers:
-          </p>
-        </div>
-        
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {[
-            { 
-              icon: <HeartOff size={32} />, 
-              title: "Sudden Death", 
-              desc: "Ensuring business continuity and fair value distribution to surviving partners or family members" 
-            },
-            { 
-              icon: <Activity size={32} />, 
-              title: "Critical Illness", 
-              desc: "Funding a smooth transition when a key owner can no longer contribute to the business" 
-            },
-            { 
-              icon: <Sunrise size={32} />, 
-              title: "Retirement", 
-              desc: "A structured exit with wealth already created through the right insurance tools" 
-            },
-            { 
-              icon: <LogOut size={32} />, 
-              title: "Voluntary Exit", 
-              desc: "Protecting all shareholders when a partner or co-owner chooses to leave" 
-            }
-          ].map((card, idx) => (
-            <div key={idx} className="bg-cream/50 p-8 rounded-2xl border border-navy/5 hover:border-gold transition-all group h-full">
-              <div className="text-gold mb-6 group-hover:scale-110 transition-transform">{card.icon}</div>
-              <h3 className="text-navy font-serif font-bold text-xl mb-4 leading-tight">{card.title}</h3>
-              <p className="text-slate text-sm leading-relaxed">{card.desc}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
       {/* SECTION 3 — Keyman Insurance */}
       <section className="px-[5%] py-24 bg-cream">
         <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
