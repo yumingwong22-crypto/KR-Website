@@ -2,10 +2,11 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Phone, Mail, MessageSquare, MapPin, Clock, ArrowRight, ChevronDown,
-  Scale, Handshake, FileCheck2, Layers, Check,
+  Scale, Handshake, FileCheck2, Layers, Check, HeartPulse, Shield, Activity, Briefcase,
 } from 'lucide-react';
 import { products } from '../data/products';
 import { industries } from '../data/industries';
+import { useSanityData } from '../context/SanityContext';
 
 const WHATSAPP_NUMBER = '60179835873';
 
@@ -85,6 +86,13 @@ function FaqSchema() {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />;
 }
 
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+// Same output on the server and in the browser (avoids locale differences)
+function formatDate(iso: string) {
+  const d = new Date(iso);
+  return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} ${d.getUTCFullYear()}`;
+}
+
 function iconFor(slug?: string) {
   const p = products.find((x) => x.slug === slug);
   if (!p) return null;
@@ -105,6 +113,10 @@ export default function Home() {
   const [customerType, setCustomerType] = useState<'business' | 'personal'>('business');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [sent, setSent] = useState(false);
+  const { posts, loading: postsLoading } = useSanityData();
+  const latestPosts = [...posts]
+    .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''))
+    .slice(0, 6);
 
   const coverageOptions = customerType === 'business'
     ? businessCovers.map((c) => c.title)
@@ -135,8 +147,6 @@ export default function Home() {
   const inputClass = 'w-full bg-white border border-navy/20 text-ink px-4 py-3 rounded-md outline-none focus:border-navy-light focus:ring-2 focus:ring-navy-light/20 text-sm';
   const labelClass = 'block text-sm font-medium text-navy mb-1.5';
 
-  const featuredIndustries = ['manufacturing', 'hospitality-fnb'];
-  const otherIndustries = industries.filter((i) => !featuredIndustries.includes(i.slug));
 
   return (
     <>
@@ -219,6 +229,17 @@ export default function Home() {
               </Link>
             ))}
           </div>
+          <div id="industries" className="mt-8 flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4 scroll-mt-24">
+            <p className="text-navy font-semibold shrink-0">Industries we insure:</p>
+            <ul className="flex flex-wrap gap-x-1 gap-y-1 text-sm">
+              {industries.map((i, idx) => (
+                <li key={i.slug} className="text-slate">
+                  <Link to={`/industry/${i.slug}`} className="text-navy-light hover:text-navy hover:underline">{i.title}</Link>
+                  {idx < industries.length - 1 && <span className="mx-1.5 text-navy/30">·</span>}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
@@ -262,68 +283,95 @@ export default function Home() {
               );
             })}
           </div>
-          <div className="mt-6 bg-white border border-navy/10 rounded-lg p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4 justify-between">
-            <div>
-              <h3 className="font-serif text-lg font-semibold text-navy">Life insurance &amp; takaful</h3>
-              <p className="text-slate text-sm mt-1">
-                Authorised agent of Hong Leong Assurance (HLA) and Hong Leong MSIG Takaful (HLMT) for life,
-                medical and critical illness protection.
-              </p>
+        </div>
+      </section>
+
+      {/* 4. Life insurance & takaful */}
+      <section id="life" className="bg-white px-[5%] py-16 sm:py-24">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+          <img
+            src="/images/life-three-generations.webp"
+            alt="Three generations of a family sitting together outdoors"
+            loading="lazy"
+            className="w-full h-72 sm:h-96 lg:h-[500px] object-cover rounded-lg order-1 lg:order-none"
+          />
+          <div>
+            <p className="text-navy-light font-semibold text-sm mb-2">Life insurance &amp; takaful</p>
+            <h2 className="font-serif text-3xl sm:text-4xl text-navy font-bold leading-tight mb-4">
+              Life insurance and takaful for you and your family
+            </h2>
+            <p className="text-slate text-base sm:text-lg leading-relaxed mb-8">
+              We started in 1997 as a life insurance agency and still look after thousands of families today.
+              As an authorised agent of Hong Leong Assurance (HLA) and Hong Leong MSIG Takaful (HLMT), we help you
+              choose the right protection and keep it up to date as your life changes.
+            </p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-8">
+              {[
+                { icon: <Shield className="w-5 h-5" />, t: 'Life protection', d: 'A lump sum for your family if you pass away or become disabled.' },
+                { icon: <HeartPulse className="w-5 h-5" />, t: 'Medical card', d: 'Hospital and surgical bills covered, with cashless admission.' },
+                { icon: <Activity className="w-5 h-5" />, t: 'Critical illness', d: 'A payout on diagnosis of cancer, heart attack, stroke and other illnesses.' },
+                { icon: <Briefcase className="w-5 h-5" />, t: 'Business owner protection', d: 'Keyman cover and succession funding for partners and directors.' },
+              ].map((x) => (
+                <li key={x.t} className="flex gap-3">
+                  <span className="shrink-0 w-10 h-10 rounded-md bg-cream text-navy-light flex items-center justify-center">{x.icon}</span>
+                  <div>
+                    <p className="font-semibold text-navy">{x.t}</p>
+                    <p className="text-slate text-sm leading-relaxed mt-0.5">{x.d}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-col sm:flex-row gap-3">
+              <Link to="/life-insurance" className="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-mid text-white font-semibold px-6 py-3.5 rounded-md transition-colors">
+                Life insurance &amp; takaful <ArrowRight className="w-4 h-4" />
+              </Link>
+              <a href="#quote" onClick={() => setCustomerType('personal')} className="inline-flex items-center justify-center gap-2 border border-navy/25 hover:border-navy text-navy font-semibold px-6 py-3.5 rounded-md transition-colors">
+                Ask about a plan
+              </a>
             </div>
-            <Link to="/life-insurance" className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-light hover:text-navy whitespace-nowrap">
-              Life insurance <ArrowRight className="w-4 h-4" />
-            </Link>
           </div>
         </div>
       </section>
 
-      {/* 4. Industries */}
-      <section id="industries" className="bg-white px-[5%] py-16 sm:py-24">
+      {/* 4b. Latest articles from Sanity */}
+      <section id="insights" className="bg-cream px-[5%] py-16 sm:py-24 border-y border-navy/10">
         <div className="max-w-7xl mx-auto">
-          <SectionHeading
-            kicker="Industries we insure"
-            title="Insurance for manufacturing, F&B and more"
-            intro="Most of our commercial clients are factories and food businesses, so we know where their claims usually come from."
-          />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
-            {[
-              {
-                slug: 'manufacturing',
-                img: '/images/manufacturing-warehouse.webp',
-                alt: 'Warehouse racking with stock on pallets',
-                title: 'Manufacturing & factories',
-                text: 'Fire and business interruption, machinery breakdown, product liability, marine cargo and staff cover for factories and FTZ operations.',
-              },
-              {
-                slug: 'hospitality-fnb',
-                img: '/images/fnb-commercial-kitchen.webp',
-                alt: 'Chefs working in a stainless steel commercial kitchen',
-                title: 'F&B, restaurants & cafés',
-                text: 'Public liability, fire and all-risks cover for kitchen equipment and renovation, money insurance and group cover for staff.',
-              },
-            ].map((f) => (
-              <Link key={f.slug} to={`/industry/${f.slug}`} className="group bg-white border border-navy/10 rounded-lg overflow-hidden hover:border-navy/30 transition-colors">
-                <img src={f.img} alt={f.alt} loading="lazy" className="w-full h-52 sm:h-60 object-cover" />
-                <div className="p-6">
-                  <h3 className="font-serif text-xl font-semibold text-navy mb-2">{f.title}</h3>
-                  <p className="text-slate text-sm leading-relaxed">{f.text}</p>
-                  <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-navy-light group-hover:text-navy">
-                    See recommended covers <ArrowRight className="w-4 h-4" />
-                  </span>
-                </div>
-              </Link>
-            ))}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div className="max-w-3xl">
+              <p className="text-navy-light font-semibold text-sm mb-2">Latest insights</p>
+              <h2 className="font-serif text-3xl sm:text-4xl text-navy font-bold leading-tight">Insurance news and guides for Malaysian businesses</h2>
+            </div>
+            <Link to="/blog" className="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-light hover:text-navy whitespace-nowrap">
+              View all articles <ArrowRight className="w-4 h-4" />
+            </Link>
           </div>
-          <p className="text-navy font-semibold mb-4">We also insure:</p>
-          <ul className="flex flex-wrap gap-3">
-            {otherIndustries.map((i) => (
-              <li key={i.slug}>
-                <Link to={`/industry/${i.slug}`} className="inline-block bg-white border border-navy/15 hover:border-navy/40 text-navy text-sm px-4 py-2 rounded-full transition-colors">
-                  {i.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {latestPosts.length > 0 ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {latestPosts.map((post) => {
+                const img = post.mainImage?.url || post.mainImage?.asset?.url;
+                return (
+                  <Link key={post._id || post.slug.current} to={`/blog/${post.slug.current}`} className="group bg-white border border-navy/10 rounded-lg overflow-hidden hover:border-navy/30 transition-colors flex flex-col">
+                    {img ? (
+                      <img src={`${img}?w=800&h=450&fit=crop&auto=format`} alt="" loading="lazy" className="w-full aspect-[16/9] object-cover" />
+                    ) : (
+                      <div className="w-full aspect-[16/9] bg-navy/5" />
+                    )}
+                    <div className="p-5 flex flex-col flex-1">
+                      <p className="text-xs text-slate mb-2">
+                        {post.category && <span className="font-semibold text-navy-light">{post.category}</span>}
+                        {post.category && post.publishedAt && <span className="mx-1.5">·</span>}
+                        {post.publishedAt && formatDate(post.publishedAt)}
+                      </p>
+                      <h3 className="font-serif text-lg font-semibold text-navy leading-snug group-hover:text-navy-light">{post.title}</h3>
+                      {post.excerpt && <p className="text-slate text-sm leading-relaxed mt-2 line-clamp-3">{post.excerpt}</p>}
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="text-slate">{postsLoading ? 'Loading articles…' : 'Articles will appear here soon.'}</p>
+          )}
         </div>
       </section>
 

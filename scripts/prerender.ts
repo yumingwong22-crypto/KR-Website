@@ -60,8 +60,8 @@ async function runPrerender() {
     },
     {
       path: '/life-insurance',
-      title: 'Corporate Life & Keyman Protection | Karwai Risk Consultancy PLT',
-      description: 'Universal life, keyman insurance, and partnership protection solutions for Malaysian business owners and enterprises.',
+      title: 'Life Insurance & Takaful in Malaysia (HLA, HLMT) | Karwai Risk Consultancy PLT',
+      description: 'Life protection, medical card, critical illness and takaful plans for families, plus keyman and succession planning for business owners. Authorised agent of HLA and HLMT, Penang, since 1997.',
     },
     {
       path: '/knowledge',

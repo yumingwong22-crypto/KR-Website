@@ -12,7 +12,7 @@ export default function LifeInsurance() {
   return (
     <div className="bg-cream min-h-screen">
       {/* PAGE HERO */}
-      <section className="relative py-16 md:py-24 px-[5%] overflow-hidden min-h-[60vh] flex items-center bg-[#f0f4f8] border-b border-navy/5">
+      <section className="relative py-14 md:py-20 px-[5%] overflow-hidden flex items-center bg-cream border-b border-navy/10">
         <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
           
           {/* Left Column: Copy Content */}
@@ -22,48 +22,84 @@ export default function LifeInsurance() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <Link to="/#products" className="inline-flex items-center gap-2 text-gold text-xs font-bold tracking-widest uppercase mb-8 hover:text-navy transition-colors">
-                <ArrowLeft size={14} /> Back to Products
+              <Link to="/#life" className="inline-flex items-center gap-2 text-navy-light text-sm font-semibold mb-8 hover:text-navy transition-colors">
+                <ArrowLeft size={14} /> Back to home
               </Link>
-              <div className="flex items-center gap-3 mb-6">
-                <span className="w-12 h-[1px] bg-gold/50" />
-                <span className="text-gold font-mono text-[10px] tracking-[0.2em] uppercase italic">Corporate Governance & Continuity</span>
-              </div>
+              <p className="text-navy-light font-semibold text-sm mb-3">Life insurance &amp; takaful · HLA and HLMT</p>
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-navy mb-6 leading-[1.1]">
-                Life & Business Insurance <br />
-                <span className="text-gold">Solutions</span>
+                Life insurance &amp; takaful in Malaysia
               </h1>
-              <h2 className="text-xl md:text-2xl text-navy/90 font-medium mb-8 max-w-2xl">
-                for Malaysian Business Owners & Professionals
-              </h2>
-              <p className="text-lg md:text-xl text-slate leading-relaxed max-w-2xl font-light">
-                Beyond protecting physical assets, Karwai Risk Consultancy PLT helps business owners and senior professionals 
-                use life insurance as a powerful tool for wealth creation, business continuity, and legacy planning — 
-                areas often overlooked until it's too late.
+              <p className="text-lg md:text-xl text-slate leading-relaxed max-w-2xl">
+                Protection for you and your family, and planning tools for business owners. Karwai Risk Consultancy PLT
+                has been a life insurance agency since 1997 and is an authorised agent of Hong Leong Assurance (HLA)
+                and Hong Leong MSIG Takaful (HLMT).
               </p>
+              <div className="flex flex-col sm:flex-row gap-3 mt-8">
+                <a href="#family" className="inline-flex items-center justify-center bg-navy hover:bg-navy-mid text-white font-semibold px-6 py-3.5 rounded-md transition-colors">For you and your family</a>
+                <a href="#business-owners" className="inline-flex items-center justify-center border border-navy/25 hover:border-navy text-navy font-semibold px-6 py-3.5 rounded-md transition-colors">For business owners</a>
+              </div>
             </motion.div>
           </div>
 
-          {/* Right Column: Beautiful Family Image scaled horizontally with soft fade */}
-          <div className="lg:col-span-5 relative flex items-center justify-center w-full h-[320px] md:h-[400px] lg:h-[480px]">
-            <motion.div 
-              className="w-full h-full bg-contain bg-center bg-no-repeat opacity-95"
-              style={{ 
-                backgroundImage: "url('https://i.ibb.co/Ld5qVqx2/image.png')", // Direct link for the family umbrella illustration
-                maskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 100%)',
-                WebkitMaskImage: 'linear-gradient(to right, transparent 0%, black 15%, black 100%)'
-              }}
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 0.95, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+          {/* Right Column: photo */}
+          <div className="lg:col-span-5">
+            <img
+              src="/images/life-three-generations.webp"
+              alt="Three generations of a family sitting together outdoors"
+              className="w-full h-[300px] md:h-[400px] lg:h-[480px] object-cover rounded-lg"
+              fetchPriority="high"
             />
           </div>
 
         </div>
       </section>
 
+      {/* Family protection */}
+      <section id="family" className="px-[5%] py-20 bg-white scroll-mt-24">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+          <div>
+            <p className="text-navy-light font-semibold text-sm mb-2">For you and your family</p>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-navy mb-5">Protecting your family</h2>
+            <p className="text-slate text-lg leading-relaxed mb-8">
+              The right plan depends on your income, your commitments and who relies on you. We review what you
+              already have, explain the gaps in plain language, and recommend only what you need.
+            </p>
+            <ul className="space-y-5">
+              {[
+                { t: 'Life protection', d: 'A lump sum for your family if you pass away or suffer total and permanent disability, to cover the home loan, living costs and education.' },
+                { t: 'Medical card', d: 'Hospital room, surgery and treatment costs, with cashless admission at panel hospitals.' },
+                { t: 'Critical illness', d: 'A payout on diagnosis of a covered illness such as cancer, heart attack or stroke, so you can focus on recovery.' },
+                { t: 'Takaful plans', d: 'Shariah-compliant family takaful through Hong Leong MSIG Takaful (HLMT).' },
+              ].map((x) => (
+                <li key={x.t} className="border-l-2 border-navy-light pl-4">
+                  <p className="font-semibold text-navy">{x.t}</p>
+                  <p className="text-slate text-sm leading-relaxed mt-1">{x.d}</p>
+                </li>
+              ))}
+            </ul>
+            <a href="/#quote" className="inline-flex items-center gap-2 mt-8 bg-navy hover:bg-navy-mid text-white font-semibold px-6 py-3.5 rounded-md transition-colors">
+              Ask about a plan <ChevronRight size={16} />
+            </a>
+          </div>
+          <img
+            src="/images/life-family.webp"
+            alt="Parents with their two children, ready to travel"
+            loading="lazy"
+            className="w-full h-80 md:h-[460px] object-cover object-top rounded-lg"
+          />
+        </div>
+      </section>
+
+      {/* For business owners */}
+      <div id="business-owners" className="px-[5%] pt-20 bg-cream scroll-mt-24">
+        <div className="max-w-7xl mx-auto">
+          <p className="text-navy-light font-semibold text-sm mb-2">For business owners</p>
+          <h2 className="text-3xl md:text-4xl font-serif font-bold text-navy">Life insurance for business continuity</h2>
+        </div>
+      </div>
+
       {/* SECTION 1 — Business Succession Planning */}
-      <section className="px-[5%] py-24 bg-cream">
+      <section className="px-[5%] pb-24 pt-12 bg-cream">
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-16 items-center mb-20">
             <div>

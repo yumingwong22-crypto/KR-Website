@@ -7,7 +7,6 @@ import {
 } from 'lucide-react';
 import { products } from '../data/products';
 import { industries } from '../data/industries';
-import { blogPosts as localBlogPosts } from '../data/knowledge';
 import { useSanityData } from '../context/SanityContext';
 
 export type SearchCategoryFilter = 'all' | 'products' | 'articles' | 'industries';
@@ -133,23 +132,6 @@ export default function SearchModal({ isOpen, onClose }: SearchModalProps) {
     }
 
     // 3. Fallback Knowledge Blog Posts
-    localBlogPosts.forEach((post) => {
-      if (!seenSlugs.has(post.slug)) {
-        seenSlugs.add(post.slug);
-        items.push({
-          id: `local-post-${post.id}`,
-          type: 'article',
-          title: post.title,
-          subtitle: post.excerpt,
-          category: post.category,
-          url: `/blog/${post.slug}`,
-          badgeLabel: 'Buying Guide',
-          author: post.author,
-          date: post.date,
-          tags: [post.category, 'Guide'],
-        });
-      }
-    });
 
     // 4. Industry Solutions
     industries.forEach((ind) => {
