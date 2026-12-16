@@ -3,14 +3,16 @@ import { useParams, Link } from 'react-router-dom';
 import { motion } from 'motion/react';
 import { 
   CheckCircle2, AlertTriangle, HelpCircle, 
-  ChevronRight, ArrowLeft, ShieldCheck 
+  ChevronRight, ArrowLeft, ShieldCheck, ClipboardList, Clock 
 } from 'lucide-react';
 import { products } from '../data/products';
 import { FAQPageSchema } from '../components/SchemaMarkup';
+import { quoteRequirements, QUOTE_TURNAROUND } from '../data/quoteRequirements';
 
 export default function ProductDetail() {
   const { slug } = useParams<{ slug: string }>();
   const product = products.find(p => p.slug === slug);
+  const quoteInfo = slug ? quoteRequirements[slug] : undefined;
 
   if (!product) {
     return (
@@ -110,6 +112,54 @@ export default function ProductDetail() {
               </ul>
             </section>
           </div>
+
+          {/* How to get a quote (covers that need full underwriting) */}
+          {quoteInfo && (
+            <section id="how-to-get-a-quote" className="bg-white p-8 md:p-10 rounded-xl border border-navy/10">
+              <div className="flex items-center gap-3 mb-2">
+                <ClipboardList className="text-navy-light" size={22} />
+                <h2 className="text-2xl font-serif font-bold text-navy">How to get a quote</h2>
+              </div>
+              <p className="text-slate leading-relaxed mb-6">
+                {product.title} is underwritten individually by the insurer, so we need a few details before we can
+                request quotes. Sending everything at once is the fastest way to get your quote.
+              </p>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                  <h3 className="font-semibold text-navy mb-3">What to send us</h3>
+                  <ul className="space-y-2.5">
+                    {quoteInfo.documents.map((d) => (
+                      <li key={d} className="flex gap-2.5 text-sm text-slate leading-relaxed">
+                        <CheckCircle2 size={16} className="text-navy-light shrink-0 mt-0.5" />
+                        <span>{d}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <h3 className="font-semibold text-navy mb-3 flex items-center gap-2"><Clock size={16} className="text-navy-light" /> How long it takes</h3>
+                  <dl className="space-y-3 text-sm">
+                    <div className="bg-cream rounded-md p-4">
+                      <dt className="font-semibold text-navy">Standard risks</dt>
+                      <dd className="text-slate mt-0.5">Quotation typically within {QUOTE_TURNAROUND.standard}</dd>
+                    </div>
+                    <div className="bg-cream rounded-md p-4">
+                      <dt className="font-semibold text-navy">Large or specialised projects</dt>
+                      <dd className="text-slate mt-0.5">Quotation typically within {QUOTE_TURNAROUND.complex}</dd>
+                    </div>
+                  </dl>
+                  <p className="text-xs text-slate leading-relaxed mt-3">
+                    Counted from the day we receive complete information. Final terms and acceptance are decided by the
+                    insurer. If your contract has a start date, tell us early: the best time to contact us is when you
+                    tender, not after the award.
+                  </p>
+                </div>
+              </div>
+              <a href="/#quote" className="mt-7 inline-flex items-center gap-2 bg-navy hover:bg-navy-mid text-white font-semibold px-6 py-3.5 rounded-md transition-colors">
+                Request a quote <ChevronRight size={16} />
+              </a>
+            </section>
+          )}
 
           {/* Disclaimer */}
           <div className="bg-gold/5 border border-gold/20 p-6 rounded-xl flex items-start gap-4">

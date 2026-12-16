@@ -7,6 +7,7 @@ import {
 import { products } from '../data/products';
 import { industries } from '../data/industries';
 import { useSanityData } from '../context/SanityContext';
+import { underwrittenCoverTitles, QUOTE_TURNAROUND } from '../data/quoteRequirements';
 
 const WHATSAPP_NUMBER = '60179835873';
 
@@ -64,6 +65,10 @@ export const homeFaqs: { q: string; a: string }[] = [
     a: 'An insurance agent is appointed by specific insurance companies to arrange their policies. A broker is licensed by Bank Negara Malaysia to arrange insurance with any insurer on the client’s behalf. Karwai Risk Consultancy PLT is an appointed agent of GEGM, MSIG, Generali, Chubb and Etiqa, so we can compare cover across all five.',
   },
   {
+    q: 'How long does it take to get a quote for professional indemnity or contractor insurance?',
+    a: `Professional indemnity, commercial general liability, contractors all risk (CAR), erection all risk (EAR) and workmen's compensation are underwritten individually by the insurer. For standard risks, a quotation typically takes ${QUOTE_TURNAROUND.standard}; large or specialised projects typically take ${QUOTE_TURNAROUND.complex}. This is counted from the day we receive complete information, including the proposal form and the insurance clause from your contract. If your contract requires insurance, contact us when you tender rather than after the award.`,
+  },
+  {
     q: 'Can you help me make an insurance claim?',
     a: 'Yes. Claims support is part of our service. We help you notify the insurer, prepare the documents, deal with loss adjusters and follow up until the claim is settled.',
   },
@@ -113,6 +118,8 @@ export default function Home() {
   const [customerType, setCustomerType] = useState<'business' | 'personal'>('business');
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [sent, setSent] = useState(false);
+  const [coverage, setCoverage] = useState('');
+  const needsUnderwriting = underwrittenCoverTitles.includes(coverage);
   const { posts, loading: postsLoading } = useSanityData();
   const latestPosts = [...posts]
     .sort((a, b) => (b.publishedAt || '').localeCompare(a.publishedAt || ''))
@@ -134,6 +141,8 @@ export default function Home() {
       `*Phone:* ${d.get('phone')}`,
       `*Email:* ${d.get('email') || 'N/A'}`,
       `*Cover needed:* ${d.get('coverage')}`,
+      d.get('startDate') ? `*Cover needed from:* ${d.get('startDate')}` : null,
+      d.get('contractStatus') ? `*Contract status:* ${d.get('contractStatus')}` : null,
       `*Details:* ${d.get('message') || 'N/A'}`,
     ].filter(Boolean);
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
@@ -141,6 +150,7 @@ export default function Home() {
     const w = window.open(url, '_blank');
     if (!w) window.location.href = url;
     form.reset();
+    setCoverage('');
     setTimeout(() => setSent(false), 6000);
   };
 
@@ -279,7 +289,7 @@ export default function Home() {
               return c.slug ? (
                 <Link key={c.title} to={`/product/${c.slug}`} className={cls}>{inner}</Link>
               ) : (
-                <a key={c.title} href="#quote" onClick={() => setCustomerType('personal')} className={cls}>{inner}</a>
+                <a key={c.title} href="#quote" onClick={() => { setCustomerType('personal'); setCoverage(''); }} className={cls}>{inner}</a>
               );
             })}
           </div>
@@ -325,7 +335,7 @@ export default function Home() {
               <Link to="/life-insurance" className="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-mid text-white font-semibold px-6 py-3.5 rounded-md transition-colors">
                 Life insurance &amp; takaful <ArrowRight className="w-4 h-4" />
               </Link>
-              <a href="#quote" onClick={() => setCustomerType('personal')} className="inline-flex items-center justify-center gap-2 border border-navy/25 hover:border-navy text-navy font-semibold px-6 py-3.5 rounded-md transition-colors">
+              <a href="#quote" onClick={() => { setCustomerType('personal'); setCoverage(''); }} className="inline-flex items-center justify-center gap-2 border border-navy/25 hover:border-navy text-navy font-semibold px-6 py-3.5 rounded-md transition-colors">
                 Ask about a plan
               </a>
             </div>
@@ -501,7 +511,7 @@ export default function Home() {
                   type="button"
                   role="tab"
                   aria-selected={customerType === t}
-                  onClick={() => setCustomerType(t)}
+                  onClick={() => { setCustomerType(t); setCoverage(''); }}
                   className={`py-2.5 rounded text-sm font-semibold transition-colors ${customerType === t ? 'bg-navy text-white' : 'text-navy hover:bg-white'}`}
                 >
                   {t === 'business' ? 'For my business' : 'For myself / family'}
@@ -534,7 +544,7 @@ export default function Home() {
               <div>
                 <label htmlFor="q-cover" className={labelClass}>What do you need covered? *</label>
                 <div className="relative">
-                  <select id="q-cover" name="coverage" required defaultValue="" className={`${inputClass} appearance-none pr-10`} key={customerType}>
+                  <select id="q-cover" name="coverage" required value={coverage} onChange={(e) => setCoverage(e.target.value)} className={`${inputClass} appearance-none pr-10`}>
                     <option value="" disabled>Select a cover</option>
                     {coverageOptions.map((o) => <option key={o} value={o}>{o}</option>)}
                     <option value="Not sure — please advise">Not sure — please advise</option>
@@ -542,6 +552,33 @@ export default function Home() {
                   <ChevronDown className="w-4 h-4 text-slate absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                 </div>
               </div>
+              {needsUnderwriting && (
+                <>
+                  <p className="text-sm text-navy bg-cream border border-navy/10 rounded-md px-4 py-3 leading-relaxed">
+                    This cover is underwritten individually by the insurer. Quotations typically take {QUOTE_TURNAROUND.standard} for
+                    standard risks and {QUOTE_TURNAROUND.complex} for large projects, from the day we receive complete information.
+                  </p>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="q-start" className={labelClass}>When do you need cover to start? *</label>
+                      <input id="q-start" name="startDate" type="date" required className={inputClass} />
+                    </div>
+                    <div>
+                      <label htmlFor="q-contract" className={labelClass}>Contract status *</label>
+                      <div className="relative">
+                        <select id="q-contract" name="contractStatus" required defaultValue="" className={`${inputClass} appearance-none pr-10`}>
+                          <option value="" disabled>Select</option>
+                          <option value="Still tendering">Still tendering</option>
+                          <option value="Contract awarded">Contract awarded</option>
+                          <option value="Work already started">Work already started</option>
+                          <option value="Not linked to a contract">Not linked to a contract</option>
+                        </select>
+                        <ChevronDown className="w-4 h-4 text-slate absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      </div>
+                    </div>
+                  </div>
+                </>
+              )}
               <div>
                 <label htmlFor="q-msg" className={labelClass}>Anything else we should know?</label>
                 <textarea
